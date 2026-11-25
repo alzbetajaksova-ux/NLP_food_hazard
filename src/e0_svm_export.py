@@ -10,6 +10,9 @@ Beh: python src/e0_svm_export.py   (asi pol minúty na CPU)
 
 Variant --titulok (systém E0_svmtit): k príznakom title + text sa pridajú znakové n-gramy (3 až 5)
 samotného titulku, takže model kladie väčší dôraz na titulok, kde je zvyčajne názov produktu.
+
+Nové dáta (E5): --splity valid test nove uloží aj výstupy pre data/nove/nove_spravy_raw.csv
+(model je ten istý, kontrola zhody s 1. etapou prebehne vždy).
 """
 import argparse
 import os
@@ -29,20 +32,23 @@ from spolocne import (KOREN, LABELY, SEED, TOP_K, nacitaj, skore, tokenizuj,  # 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--titulok", action="store_true", help="pridať znakové n-gramy titulku (E0_svmtit)")
+    ap.add_argument("--splity", nargs="+", default=["valid", "test"], choices=["valid", "test", "nove"],
+                    help="pre ktoré splity uložiť výstupy")
     a = ap.parse_args()
     SYSTEM = "E0_svmtit" if a.titulok else "E0_svm"
     np.random.seed(SEED)
-    train, valid, test = nacitaj("train"), nacitaj("valid"), nacitaj("test")
+    train = nacitaj("train")
+    data = {s: nacitaj(s) for s in ["valid", "test"] + (["nove"] if "nove" in a.splity else [])}
+    test = data["test"]
     vec = TfidfVectorizer(tokenizer=tokenizuj, token_pattern=None, lowercase=False,
                           sublinear_tf=True, min_df=2)
     X = {"train": vec.fit_transform(vstup(train)),      # slovník a IDF iba z train
-         "valid": vec.transform(vstup(valid)), "test": vec.transform(vstup(test))}
+         **{s: vec.transform(vstup(d)) for s, d in data.items()}}
     if a.titulok:
         vec_t = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, min_df=2)
         X_t = {"train": vec_t.fit_transform(train["title"]),
-               "valid": vec_t.transform(valid["title"]), "test": vec_t.transform(test["title"])}
+               **{s: vec_t.transform(d["title"]) for s, d in data.items()}}
         X = {s: hstack([X[s], X_t[s]]).tocsr() for s in X}
-    data = {"valid": valid, "test": test}
 
     pred = {s: pd.DataFrame({"id": np.arange(len(data[s]))}) for s in data}
     kand = {s: [] for s in data}
@@ -63,7 +69,7 @@ def main():
             }))
         print(f"{lab}: hotovo ({time.time() - t:.0f} s)")
 
-    for s in data:
+    for s in a.splity:
         print("uložené:", os.path.relpath(uloz_predikcie(pred[s], SYSTEM, s), KOREN),
               "|", os.path.relpath(uloz_kandidatov(pd.concat(kand[s]), SYSTEM, s), KOREN))
 

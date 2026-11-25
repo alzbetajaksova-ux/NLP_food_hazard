@@ -22,8 +22,10 @@ def main():
     ap.add_argument("--z", required=True, help="systém, z ktorého sa berú zvolené štítky")
     ap.add_argument("--stitky", nargs="+", required=True)
     ap.add_argument("--nazov", required=True)
+    ap.add_argument("--splity", nargs="+", default=["valid", "test"], choices=["valid", "test", "nove"],
+                    help="pre ktoré splity vytvoriť výstupy (E5: nove)")
     a = ap.parse_args()
-    for split in ["valid", "test"]:
+    for split in a.splity:
         p = nacitaj_predikcie(a.zaklad, split).sort_values("id").reset_index(drop=True)
         q = nacitaj_predikcie(a.z, split).sort_values("id").reset_index(drop=True)
         for lab in a.stitky:
@@ -32,8 +34,9 @@ def main():
         k = pd.concat([k1[~k1["stitok"].isin(a.stitky)], k2[k2["stitok"].isin(a.stitky)]])
         uloz_predikcie(p, a.nazov, split)
         uloz_kandidatov(k, a.nazov, split)
-    s = skore(nacitaj("valid"), nacitaj_predikcie(a.nazov, "valid"))
-    print(f"{a.nazov} na valid: ST1 {s['ST1']:.4f}, ST2 {s['ST2']:.4f}")
+    if "valid" in a.splity:
+        s = skore(nacitaj("valid"), nacitaj_predikcie(a.nazov, "valid"))
+        print(f"{a.nazov} na valid: ST1 {s['ST1']:.4f}, ST2 {s['ST2']:.4f}")
 
 
 if __name__ == "__main__":

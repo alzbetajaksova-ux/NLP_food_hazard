@@ -49,7 +49,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spolocne import (KOREN, VYSLEDKY, nacitaj, nacitaj_kandidatov, nacitaj_predikcie,  # noqa: E402
-                      skore, uloz_predikcie)
+                      nacitaj_zlaty, skore, uloz_predikcie)
 from e3_hierarchia import mapa_hazard_kategoria  # noqa: E402
 
 STITKY = ["hazard", "product"]
@@ -292,7 +292,7 @@ def nazov_systemu(model, kandidati, prah, hierarchia, vaha=None, stitky_llm=tupl
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--kandidati", default="E12kens", help="systém, ktorého kandidátov a predikcie použijeme")
-    ap.add_argument("--split", choices=["valid", "test"], default="valid")
+    ap.add_argument("--split", choices=["valid", "test", "nove"], default="valid")
     ap.add_argument("--backend", choices=["skuska", "hf", "openai"], default="skuska")
     ap.add_argument("--model", default="skuska", help="názov modelu (pri hf názov z Hugging Face, napr. "
                                                        "Qwen/Qwen2.5-3B-Instruct); je aj v kľúči cache")
@@ -328,6 +328,11 @@ def main():
     vytvor_prompt = prompt_fn(a.prompt)
 
     data = nacitaj(a.split)
+    try:  # pri nových dátach (E5) zlatý štandard ešte nemusí existovať: predikcie sa uložia bez skóre
+        zlate = nacitaj_zlaty(a.split)
+    except FileNotFoundError:
+        zlate = None
+        print("zlatý štandard zatiaľ nie je, ukladajú sa len predikcie (vyhodnotenie neskôr vyhodnot.py)")
     zaklad = nacitaj_predikcie(a.kandidati, a.split).sort_values("id").reset_index(drop=True)
     kand = nacitaj_kandidatov(a.kandidati, a.split).sort_values(["stitok", "id", "poradie"])
     zoznamy = {lab: {i: g["trieda"].tolist()[:a.k] for i, g in kand[kand["stitok"] == lab].groupby("id")}
@@ -395,7 +400,7 @@ def main():
             if vyber != kandidati[0]:
                 statistika[lab]["zmenene"] += 1
             pred.loc[i, lab] = vyber
-            spravna = data[lab][i]
+            spravna = zlate[lab][i] if zlate is not None else None
             detail.append({
                 "id": i, "stitok": lab, "spravna": spravna,
                 "poradie_spravnej": kandidati.index(spravna) + 1 if spravna in kandidati else 0,
@@ -416,7 +421,7 @@ def main():
     # Ako často LLM zmenil odpoveď základného systému a či to pomohlo (na úrovni jednotlivých správ)
     det = pd.DataFrame(detail)
     print("\nzmeny oproti kandidátovi č. 1 (počet správ):")
-    for lab in STITKY:
+    for lab in STITKY if zlate is not None else []:
         d = det[det["stitok"] == lab]
         zmena = d["vysledok"] != d["kandidat_1"]
         dobre_na_zle = (zmena & (d["kandidat_1"] == d["spravna"])).sum()
@@ -427,11 +432,18 @@ def main():
               f"E4 {(d['vysledok'] == d['spravna']).mean():.1%}")
 
     vyrez = slice(0, n)
-    s_zak = skore(data.iloc[vyrez], zaklad.iloc[vyrez])
-    s_llm = skore(data.iloc[vyrez], pred.iloc[vyrez])
-    if a.limit:
-        print(f"\nskúška na prvých {n} správach (malá vzorka, len orientačne):")
-    print(pd.DataFrame([{"systém": a.kandidati, **s_zak}, {"systém": "E4", **s_llm}]).round(4).to_string(index=False))
+    s_llm = {}
+    if zlate is not None:
+        s_zak = skore(zlate.iloc[vyrez], zaklad.iloc[vyrez])
+        s_llm = skore(zlate.iloc[vyrez], pred.iloc[vyrez])
+        if a.limit:
+            print(f"\nskúška na prvých {n} správach (malá vzorka, len orientačne):")
+        print(pd.DataFrame([{"systém": a.kandidati, **s_zak}, {"systém": "E4", **s_llm}]).round(4)
+              .to_string(index=False))
+    else:
+        for lab in STITKY:
+            d = det[det["stitok"] == lab]
+            print(f"  {lab:8} zmenené oproti kandidátovi č. 1: {(d['vysledok'] != d['kandidat_1']).sum()} správ")
     if a.limit:
         return
 

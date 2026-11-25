@@ -191,3 +191,12 @@ Systémy boli zmrazené po výbere na valid. Test sa vyhodnotil raz príkazmi z 
 - **ST2:** poradie systémov je rovnaké ako na valid. E4 (spojenie s váhou 0,3 len pre product) je oproti E12kens lepší o +0,012 [+0,003; +0,021], na valid to bolo +0,022. Zisk je menší, ale interval je celý nad nulou.
 - **ST1:** všetky systémy sú na teste nižšie ako na valid (E12kens 0,752 oproti 0,802). Zlepšenie oproti E0_svm +0,029 má interval, ktorý zasahuje pod nulu, takže v ST1 zlepšenie na teste nie je preukázané (lepší v 97 % vzoriek).
 - **Ablácie E4 na teste:** samotný LLM ST2 0,383 (−0,117 oproti E12kens), spojenie pre oba štítky s váhou 0,1 ST2 0,498 (−0,002 [−0,013; +0,006]). Závery z valid platia: LLM samotné škodí, pomáha len spojenie pri product.
+
+## E5: príprava predikcií na nových dátach, 25. 11. 2026
+
+Nové dáta (`data/nove/nove_spravy_raw.csv`, 296 správ, zber osoba 3) sú v kóde ako tretí split `nove`. Systémy sú zmrazené, na nových dátach sa nič neladí.
+
+- **SVM (E0_svm, E0_svmvyber):** `python src/zostav_systemy.py --nove --len-svm`, bez GPU. Výstupy pre valid a test vyšli rovnaké ako uložené (git nehlási zmenu) a SVM na teste znova dáva skóre z 1. etapy.
+- **Transformery:** modely sa po tréningu neukladali, preto sa behy E2 (len hazard-category, ktorý sa z E2 používa v E12kens) a E1b (hazard, product) zopakujú s rovnakým nastavením a semienkami 42 až 44 v `notebooks/etapa2_e5_nove_colab.ipynb`. Log každého behu (`results/etapa2/logy/*_nove.json`) uvádza zhodu predikcií na valid a test s uloženými behmi.
+- **E12kens a E4:** `python src/zostav_systemy.py --nove`, potom E4 so zmrazeným nastavením (Qwen2.5-3B, rovnaká revízia, fúzia 0,3 len pre product).
+- **Vyhodnotenie:** až po anotácii a rozhodnutí nezhôd, proti `data/nove/zlaty_standard.csv`: `python src/vyhodnot.py --split nove --povolit-test E0_svm E0_svmvyber E12kens E4_Qwen253BInstruct_E12kens_f030_prod --porovnaj E0_svm --bootstrap 1000`.

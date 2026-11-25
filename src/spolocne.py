@@ -20,15 +20,30 @@ KANDIDATI = os.path.join(VYSLEDKY, "kandidati")
 
 URL = ("https://raw.githubusercontent.com/food-hazard-detection-semeval-2025/"
        "food-hazard-detection-semeval-2025.github.io/main/data/")
-SPLITY = {"train": "incidents_train", "valid": "incidents_valid", "test": "incidents_test"}
+SPLITY = {"train": "incidents_train", "valid": "incidents_valid", "test": "incidents_test",
+          "nove": "nove/nove_spravy_raw"}
+# Nové dáta (E5): vstupy sú v data/nove/nove_spravy_raw.csv (bez štítkov), zlatý štandard vznikne
+# po anotácii dvoch anotátoriek a rozhodnutí nezhôd (src/zhoda.py) v data/nove/zlaty_standard.csv.
+ZLATY = {"nove": "nove/zlaty_standard"}
 
 
 def nacitaj(split):
-    """Vráti DataFrame pre 'train', 'valid' alebo 'test' (z data/, inak z repozitára úlohy)."""
+    """Vráti DataFrame pre 'train', 'valid', 'test' (z data/, inak z repozitára úlohy) alebo 'nove'."""
     subor = os.path.join(DATA, SPLITY[split] + ".csv")
-    if os.path.exists(subor):
+    if os.path.exists(subor) or split == "nove":
         return pd.read_csv(subor)
     return pd.read_csv(URL + SPLITY[split] + ".csv")
+
+
+def nacitaj_zlaty(split):
+    """Dáta so správnymi štítkami na vyhodnotenie. Pri 'nove' zlatý štandard v rovnakom poradí ako vstupy."""
+    if split not in ZLATY:
+        return nacitaj(split)
+    zlaty = pd.read_csv(os.path.join(DATA, ZLATY[split] + ".csv"))
+    vstupy = nacitaj(split)
+    assert list(zlaty["id"]) == list(vstupy["id"]), "zlatý štandard musí mať tie isté správy v tom istom poradí"
+    assert not zlaty[LABELY].isna().any().any(), "v zlatom štandarde sú prázdne štítky"
+    return zlaty
 
 
 TOKEN_REGEX = re.compile(r"\w+|[^\w\s]")
@@ -78,7 +93,8 @@ def cesta_kandidatov(system, split):
 
 
 def uloz_predikcie(pred, system, split):
-    """pred: DataFrame so stĺpcami id + LABELY, jeden riadok na správu, v poradí splitu."""
+    """pred: DataFrame so stĺpcami id + LABELY, jeden riadok na správu, v poradí splitu.
+    id je poradové číslo správy v splite (0..n-1), aj pri nových dátach, ktoré majú vlastné textové id."""
     data = nacitaj(split)
     pred = pred[["id"] + LABELY].copy()
     assert len(pred) == len(data), "počet riadkov nesedí so splitom"

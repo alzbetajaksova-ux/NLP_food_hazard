@@ -21,6 +21,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--systemy", nargs="+", required=True)
     ap.add_argument("--nazov", required=True)
+    ap.add_argument("--splity", nargs="+", default=["valid", "test"], choices=["valid", "test", "nove"],
+                    help="pre ktoré splity vytvoriť výstupy (E5: nove)")
     a = ap.parse_args()
 
     valid = nacitaj("valid")
@@ -33,7 +35,7 @@ def main():
     print("macro-F1 na valid po štítkoch:")
     print(pd.DataFrame(tabulka).to_string(index=False))
 
-    for split in ["valid", "test"]:
+    for split in a.splity:
         pred = {s: nacitaj_predikcie(s, split).sort_values("id").reset_index(drop=True) for s in set(volba.values())}
         kand = {s: nacitaj_kandidatov(s, split) for s in set(volba.values())}
         nove = pd.DataFrame({"id": pred[volba[LABELY[0]]]["id"]})
@@ -45,8 +47,9 @@ def main():
     os.makedirs(os.path.join(VYSLEDKY, "logy"), exist_ok=True)
     with open(os.path.join(VYSLEDKY, "logy", f"{a.nazov}.json"), "w", encoding="utf-8") as f:
         json.dump({"system": a.nazov, "volba_podla_valid": volba, "f1_valid": tabulka}, f, ensure_ascii=False, indent=2)
-    s = skore(valid, nacitaj_predikcie(a.nazov, "valid"))
-    print(f"{a.nazov} na valid: ST1 {s['ST1']:.4f}, ST2 {s['ST2']:.4f}  (uložené valid aj test)")
+    if "valid" in a.splity:
+        s = skore(valid, nacitaj_predikcie(a.nazov, "valid"))
+        print(f"{a.nazov} na valid: ST1 {s['ST1']:.4f}, ST2 {s['ST2']:.4f}  (uložené: {', '.join(a.splity)})")
 
 
 if __name__ == "__main__":

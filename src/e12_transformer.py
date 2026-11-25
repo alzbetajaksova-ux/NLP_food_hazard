@@ -15,6 +15,12 @@ Len vybrané štítky (napr. dlhší tréning pre hazard a product s vyšším l
   python src/e12_transformer.py --stitky hazard product --epochy 10 --lr-hlava 1e-3 \
       --doplnit-z E0_svmvyber --system E2b_robertabase_s42 --vahy --seed 42
 Chýbajúce štítky sa vtedy doplnia (predikcie aj kandidáti) zo systému --doplnit-z.
+
+Nové dáta (E5): modely sa neukladajú, preto sa beh zopakuje s rovnakým nastavením a semienkom
+a s --splity nove. Epocha sa vyberá rovnako podľa valid, uložia sa len predikcie a kandidáti pre
+nové dáta a log <system>_nove.json; uložené výstupy pre valid a test sa neprepíšu. Do logu sa zapíše,
+v koľkých správach sa predikcie zopakovaného behu na valid a test zhodujú s uloženými (kontrola,
+že ide o ten istý model).
 """
 import argparse
 import copy
@@ -87,7 +93,7 @@ def dolad_stitok(lab, a, data, zariadenie, tokenizer):
     strata = torch.nn.CrossEntropyLoss(weight=vahy)
 
     tren = davky(kod["train"], y_tr, a.batch, True, a.seed, tokenizer)
-    ostatne = {s: davky(kod[s], None, a.batch * 2, False, a.seed, tokenizer) for s in ["valid", "test"]}
+    ostatne = {s: davky(kod[s], None, a.batch * 2, False, a.seed, tokenizer) for s in data if s != "train"}
     hlava = [p for n, p in model.named_parameters() if n.startswith("classifier")]
     telo = [p for n, p in model.named_parameters() if not n.startswith("classifier")]
     opt = torch.optim.AdamW([{"params": telo, "lr": a.lr},
@@ -118,7 +124,7 @@ def dolad_stitok(lab, a, data, zariadenie, tokenizer):
             najlepsie = {"f1": f1, "epocha": ep, "stav": copy.deepcopy({k: v.cpu() for k, v in model.state_dict().items()})}
 
     model.load_state_dict(najlepsie["stav"])
-    pravd = {s: pravdepodobnosti(model, ostatne[s], zariadenie) for s in ["valid", "test"]}
+    pravd = {s: pravdepodobnosti(model, ostatne[s], zariadenie) for s in ostatne}
     del model
     if zariadenie.type == "cuda":
         torch.cuda.empty_cache()
@@ -139,6 +145,8 @@ def main():
     ap.add_argument("--stitky", nargs="+", default=LABELY, choices=LABELY, help="ktoré štítky doladiť")
     ap.add_argument("--lr-hlava", type=float, default=None, help="iný lr pre klasifikačnú hlavu (predvolene = --lr)")
     ap.add_argument("--doplnit-z", help="systém, z ktorého sa doplnia štítky, ktoré sa nedolaďujú")
+    ap.add_argument("--splity", nargs="+", default=["valid", "test"], choices=["valid", "test", "nove"],
+                    help="pre ktoré splity uložiť výstupy (E5: --splity nove)")
     a = ap.parse_args()
     if set(a.stitky) != set(LABELY) and not (a.doplnit_z or a.vzorka):
         sys.exit("Pri --stitky treba --doplnit-z <systém>, aby výstup obsahoval všetky štyri štítky.")
@@ -151,20 +159,21 @@ def main():
     system = a.system or f"{'E2' if a.vahy else 'E1'}_{kratky}_s{a.seed}"
     print(f"systém {system}, zariadenie {zariadenie}")
 
-    data = {s: nacitaj(s) for s in ["train", "valid", "test"]}
+    predikovane = ["valid", "test"] + (["nove"] if "nove" in a.splity else [])
+    data = {s: nacitaj(s) for s in ["train"] + predikovane}
     if a.vzorka:
         data = {s: d.head(a.vzorka).reset_index(drop=True) for s, d in data.items()}
     tokenizer = AutoTokenizer.from_pretrained(a.model)
 
-    pred = {s: pd.DataFrame({"id": np.arange(len(data[s]))}) for s in ["valid", "test"]}
-    kand = {s: [] for s in ["valid", "test"]}
+    pred = {s: pd.DataFrame({"id": np.arange(len(data[s]))}) for s in predikovane}
+    kand = {s: [] for s in predikovane}
     log = {"system": system, "nastavenia": vars(a), "zariadenie": str(zariadenie), "stitky": {}}
     t0 = time.time()
     for lab in a.stitky:
         t = time.time()
         triedy, pravd, info = dolad_stitok(lab, a, data, zariadenie, tokenizer)
         log["stitky"][lab] = {**info, "sekundy": round(time.time() - t)}
-        for s in ["valid", "test"]:
+        for s in predikovane:
             poradie = np.argsort(-pravd[s], axis=1)[:, :TOP_K]
             n = len(data[s])
             pred[s][lab] = triedy[poradie[:, 0]]
@@ -178,7 +187,17 @@ def main():
     if a.vzorka:
         print("skúška na vzorke hotová, výsledky sa neukladajú:", json.dumps(log["stitky"], ensure_ascii=False))
         return
-    for s in ["valid", "test"]:
+    for s in predikovane:
+        if s in a.splity:
+            continue
+        try:  # kontrola zopakovaného behu: zhoda s uloženými predikciami toho istého systému
+            ulozene = nacitaj_predikcie(system, s).sort_values("id").reset_index(drop=True)
+        except FileNotFoundError:
+            continue
+        log.setdefault("zhoda_s_ulozenymi", {})[s] = {
+            lab: round(float((ulozene[lab].values == pred[s][lab].values).mean()), 4) for lab in a.stitky}
+        print(f"zhoda s uloženými predikciami {system} na {s}:", log["zhoda_s_ulozenymi"][s])
+    for s in a.splity:
         k = pd.concat(kand[s])
         if a.doplnit_z and set(a.stitky) != set(LABELY):
             zaklad = nacitaj_predikcie(a.doplnit_z, s).sort_values("id").reset_index(drop=True)
@@ -191,7 +210,8 @@ def main():
         uloz_predikcie(pred[s], system, s)
         uloz_kandidatov(k, system, s)
     os.makedirs(os.path.join(VYSLEDKY, "logy"), exist_ok=True)
-    with open(os.path.join(VYSLEDKY, "logy", f"{system}.json"), "w", encoding="utf-8") as f:
+    pripona = "" if sorted(a.splity) == ["test", "valid"] else "_" + "_".join(a.splity)
+    with open(os.path.join(VYSLEDKY, "logy", f"{system}{pripona}.json"), "w", encoding="utf-8") as f:
         json.dump(log, f, ensure_ascii=False, indent=2)
     print("uložené:", system, "| ďalej: python src/vyhodnot.py --split valid", system, "--porovnaj E0_svm")
 

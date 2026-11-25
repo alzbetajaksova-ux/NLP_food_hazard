@@ -21,8 +21,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--systemy", nargs="+", required=True)
     ap.add_argument("--nazov", required=True)
+    ap.add_argument("--splity", nargs="+", default=["valid", "test"], choices=["valid", "test", "nove"],
+                    help="pre ktoré splity vytvoriť výstupy (E5: nove)")
     a = ap.parse_args()
-    for split in ["valid", "test"]:
+    for split in a.splity:
         n = len(nacitaj(split))
         k = pd.concat([nacitaj_kandidatov(s, split) for s in a.systemy])
         g = k.groupby(["stitok", "id", "trieda"], as_index=False)["skore"].sum()
@@ -36,8 +38,9 @@ def main():
             pred[lab] = prvy.reindex(range(n)).values
         uloz_predikcie(pred, a.nazov, split)
         uloz_kandidatov(g, a.nazov, split)
-    s = skore(nacitaj("valid"), nacitaj_predikcie(a.nazov, "valid"))
-    print(f"{a.nazov} na valid: " + ", ".join(f"{x} {v:.4f}" for x, v in s.items()))
+    if "valid" in a.splity:
+        s = skore(nacitaj("valid"), nacitaj_predikcie(a.nazov, "valid"))
+        print(f"{a.nazov} na valid: " + ", ".join(f"{x} {v:.4f}" for x, v in s.items()))
 
 
 if __name__ == "__main__":

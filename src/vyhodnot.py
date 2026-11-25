@@ -7,6 +7,7 @@ Príklady (z koreňa repozitára):
 
 Systém sa zadáva menom (results/etapa2/predikcie/<meno>_<split>.csv) alebo cestou k CSV.
 Test sa dá vyhodnotiť len s prepínačom --povolit-test: test spúšťame jediný raz na konci.
+Rovnako nové dáta (E5, --split nove): vyhodnocujú sa raz, proti data/nove/zlaty_standard.csv.
 """
 import argparse
 import os
@@ -16,8 +17,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from spolocne import (LABELY, SEED, VYSLEDKY, nacitaj, nacitaj_kandidatov,  # noqa: E402
-                      nacitaj_predikcie, oficialne_skore, skore)
+from spolocne import (LABELY, SEED, VYSLEDKY, nacitaj_kandidatov, nacitaj_predikcie,  # noqa: E402
+                      nacitaj_zlaty, oficialne_skore, skore)
 
 
 def nacitaj_system(meno, split):
@@ -67,18 +68,18 @@ def recall_at_k(data, kand, ks=(1, 3, 5, 10)):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("systemy", nargs="*", help="mená systémov alebo cesty k CSV s predikciami")
-    ap.add_argument("--split", choices=["valid", "test"], default="valid")
+    ap.add_argument("--split", choices=["valid", "test", "nove"], default="valid")
     ap.add_argument("--porovnaj", help="referenčný systém pre párový bootstrap (napr. E0_svm)")
     ap.add_argument("--bootstrap", type=int, default=0, help="počet bootstrap výberov (0 = bez intervalov)")
     ap.add_argument("--kandidati", nargs="*", default=[], help="systémy, ktorým spočítať recall@k kandidátov")
-    ap.add_argument("--povolit-test", action="store_true", help="povolí vyhodnotenie na teste")
+    ap.add_argument("--povolit-test", action="store_true", help="povolí vyhodnotenie na teste a nových dátach")
     ap.add_argument("--uloz", help="uloží tabuľku skóre do CSV")
     a = ap.parse_args()
 
-    if a.split == "test" and not a.povolit_test:
-        sys.exit("Test vyhodnocujeme jediný raz na konci. Ak je to ten beh, pridaj --povolit-test.")
+    if a.split in ("test", "nove") and not a.povolit_test:
+        sys.exit("Test a nové dáta vyhodnocujeme jediný raz na konci. Ak je to ten beh, pridaj --povolit-test.")
 
-    data = nacitaj(a.split)
+    data = nacitaj_zlaty(a.split)
     ref = nacitaj_system(a.porovnaj, a.split) if a.porovnaj else None
 
     riadky = []
