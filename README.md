@@ -23,16 +23,20 @@ NLP_food_hazard/
 ├── README.md
 ├── requirements.txt                  závislosti 1. etapy (a CPU časti 2. etapy)
 ├── requirements_etapa2.txt           navyše pre transformer (torch, transformers)
+├── requirements_e4.txt               navyše pre LLM v E4 (GPU, bitsandbytes)
 ├── dokumentacia_1etapa.docx          správa k 1. etape
-├── dokumentacia_2etapa_kostra.docx   rozpracovaná správa k 2. etape (kto píše ktorú sekciu)
+├── dokumentacia_2etapa_kostra.docx   kostra správy k 2. etape (koncept sa dopisuje v zdieľanom dokumente)
 ├── priloha_pouzitie_LLM.docx         príloha o použití LLM a AI agentov (1. etapa)
 ├── data/
 │   ├── incidents_train.csv, incidents_valid.csv, incidents_test.csv
+│   ├── nove/                         2. etapa: vlastný dataset novších správ (zber, anotácie, zlatý štandard)
 │   └── statistics_train.ipynb        starší pomocný prehľad trénovacích dát (spúšťa sa z data/)
 ├── notebooks/
 │   ├── baseline_food_hazard.ipynb    trénovanie, výber nastavení na validácii, test, uloženie výsledkov a predikcií
 │   ├── eda_chybova_analyza.ipynb     analýza dát, chybová analýza, bootstrap intervaly spoľahlivosti
-│   └── etapa2_transformer_colab.ipynb  2. etapa: doladenie transformera na Google Colab s GPU
+│   ├── etapa2_transformer_colab.ipynb  2. etapa: doladenie transformera na Google Colab s GPU (E1, E2, E1b)
+│   ├── etapa2_e5_nove_colab.ipynb    2. etapa: predikcie zmrazených systémov na nových dátach (E5, Colab)
+│   └── etapa2_*_datalab.ipynb        2. etapa: LLM na školskej GPU (E4: overenie, valid, prompty, 7B, test)
 ├── src/                              2. etapa: skripty (pozri nižšie)
 ├── docs/etapa2/                      2. etapa: zápisník experimentov, návody, taxonómia, pravidlá, šablóny
 └── results/                          1. etapa: všetko vytvoria notebooky; 2. etapa: results/etapa2/
@@ -77,27 +81,34 @@ Dáta sú z [repozitára úlohy](https://github.com/food-hazard-detection-semeva
 
 Citácia úlohy a datasetu: Randl, K. et al. (2025). *SemEval-2025 Task 9: The Food Hazard Detection Challenge.* arXiv:2503.19800.
 
-## 2. etapa (rozpracované)
+## 2. etapa
 
-Vlastné riešenie: **pre každý štítok použiť model, ktorý je preň najlepší (doladený transformer alebo lineárny model s dôrazom na titulok), behy rovnakého modelu spojiť do ensemble a pre jemné štítky nechať LLM vybrať odpoveď z 10 kandidátov.** Všetky experimenty, výsledky na valid a rozhodnutia sú v `docs/etapa2/zapisnik_experimentov.md`.
+Vlastné riešenie: **pre každý štítok použiť model, ktorý je preň najlepší (doladený RoBERTa alebo lineárny model s dôrazom na titulok), behy rovnakého modelu spojiť do ensemble a pri produkte nechať LLM (Qwen2.5-3B-Instruct) vybrať odpoveď z 10 kandidátov klasifikátora.** Všetky experimenty a rozhodnutia sú v `docs/etapa2/zapisnik_experimentov.md`.
 
-### Výsledky na valid (17. 11. 2026)
+### Výsledky
 
-| Systém | Čo to je | ST1 | ST2 |
-| --- | --- | --- | --- |
-| `E0_svm` | baseline SVM z 1. etapy | 0,736 | 0,416 |
-| `E0_svmvyber` | SVM so znakovými n-gramami titulku, výber po štítkoch | 0,777 | 0,447 |
-| `E2kens` | + hazard-category z RoBERTa (ensemble 3 semienok) | 0,802 | 0,447 |
-| `E12kens` | + hazard a product z RoBERTa s dlhším tréningom (ensemble 3 semienok) | **0,802** | **0,495** |
+Nastavenia sa vyberali len na valid; test (20. 11. 2026) a nové dáta (29. 11. 2026) sa vyhodnotili raz pre zmrazené systémy. V zátvorke je rozdiel oproti `E0_svm` s 95 % intervalom z párového bootstrapu (1 000 výberov).
 
-`E12kens` je oproti `E0_svm` lepší o +0,066 v ST1 ([+0,034; +0,104]) a +0,079 v ST2 ([+0,047; +0,112]). Pravidlá kombinácie boli zvolené na valid, výsledok preto potvrdí až jediný beh na teste. Výber pomocou LLM (E4) a test zatiaľ chýbajú.
+| Systém | Čo to je | Valid ST1 / ST2 | Test ST1 | Test ST2 | Nové dáta ST2 |
+| --- | --- | --- | --- | --- | --- |
+| `E0_svm` | baseline SVM z 1. etapy | 0,736 / 0,416 | 0,723 | 0,410 | 0,383 |
+| `E0_svmvyber` | SVM so znakovými n-gramami titulku, výber po štítkoch | 0,777 / 0,447 | 0,725 | 0,433 | 0,416 |
+| `E2kens` | + hazard-category z RoBERTa (ensemble 3 semienok) | 0,802 / 0,447 | 0,752 | 0,433 | 0,416 |
+| `E12kens` | + hazard a product z RoBERTa s dlhším tréningom | 0,802 / 0,495 | 0,752 | 0,500 | 0,512 |
+| **`E4_Qwen253BInstruct_E12kens_f030_prod`** | + výber LLM z top-10 kandidátov produktu | 0,802 / 0,517 | **0,752** (+0,029 [−0,002; +0,069]) | **0,512** (+0,102 [+0,083; +0,136]) | **0,550** (+0,168 [+0,122; +0,215]) |
+| `E6_syn1` | E4 so zjednotením synonymických tried produktu (úprava z analýzy chýb) | 0,802 / 0,518 | 0,752 | 0,512 | 0,551 |
+
+- **ST2 sa zlepšilo** na teste aj na nových dátach; **ST1 nie** (na teste interval cez nulu, na nových dátach má `E0_svm` ST1 0,688 a ostatné systémy 0,669 až 0,670).
+- Ablácie (E1, E2, E1b, ensemble, pravidlá E3, LLM samotný, prompty, model 7B) sú v zápisníku; tabuľky v `results/etapa2/vyhodnotenie_test.csv`, `vyhodnotenie_nove.csv`, `llm/vyhodnotenie_*.csv` a `e6/`.
+- **Analýza 200 chýb** `E12kens` (dve anotátorky, Cohenova kappa 0,482): 67 % chýb tvorí iná granularita alebo prekrývanie tried datasetu (`results/etapa2/chyby/kategorie.csv`).
+- **Nové dáta** (osoba 3): 296 správ z UK, USA a Kanady z rokov 2023 až 2025, dve anotátorky (kappa 0,71 až 0,98 podľa štítku), zlatý štandard 295 správ (`data/nove/zlaty_standard.csv`).
 
 ### Štruktúra
 
 ```
 src/
-├── spolocne.py           načítanie dát, tokenizér, oficiálne skóre, ukladanie a kontrola formátov
-├── vyhodnot.py           skóre, bootstrap, párové porovnanie, recall@k kandidátov; test len s --povolit-test
+├── spolocne.py           načítanie dát (aj nových: split "nove"), tokenizér, oficiálne skóre, ukladanie a kontrola formátov
+├── vyhodnot.py           skóre, bootstrap, párové porovnanie, recall@k; test a nové dáta len s --povolit-test
 ├── e0_svm_export.py      E0_svm (baseline) a s --titulok E0_svmtit (znakové n-gramy titulku)
 ├── vyber_po_stitkoch.py  pre každý štítok lepší systém podľa valid (E0_svmvyber)
 ├── e12_transformer.py    doladenie RoBERTa pre zvolené štítky (E1, E2, E1b; GPU)
@@ -105,45 +116,86 @@ src/
 ├── kombinacia.py         pevná kombinácia dvoch systémov po štítkoch (E2kens, E12kens)
 ├── zostav_systemy.py     zostaví všetky CPU systémy z uložených výstupov v správnom poradí
 ├── e3_hierarchia.py      ablácia: hierarchia hazard → kategória a produkt z titulku
-├── e4_llm.py             E4: LLM vyberie hazard a produkt z top-10 kandidátov (osoba 2)
+├── e4_llm.py             E4: LLM vyberie z top-10 kandidátov, spojenie s klasifikátorom (GPU alebo cache)
+├── e4_vaha_cv.py         výber váhy spojenia krížovou validáciou na valid
+├── e4_analyza.py         analýza, kde LLM pomáha a kde škodí
+├── e6_synonyma.py        E6: zjednotenie synonymických tried produktu nad E4
 ├── chyby_vzorka.py       vzorka chýb na valid pre dve anotátorky
-└── zhoda.py              Cohenova kappa, matica zhody a zoznam nezhôd
+├── zhoda.py              Cohenova kappa, matica zhody a zoznam nezhôd
+├── zlaty_standard.py     výsledné kategórie chýb a zlatý štandard nových dát z anotácií a rozhodnutí
+└── zber_novych_dat.py    zber novších správ z FSA (UK), FDA (US) a Government of Canada
 docs/etapa2/
-├── zapisnik_experimentov.md          experimenty, výsledky na valid a rozhodnutia
+├── zapisnik_experimentov.md          experimenty, výsledky a rozhodnutia
 ├── navod_gpu.md                      Google Colab a Kaggle pre transformer
+├── e4_test_beh.md                    postup jediného behu E4 na teste
+├── sprava_2_5_llm.md                 koncept časti 2.5 správy (LLM)
 ├── taxonomia_chyb.md                 kategórie chýb a postup anotácie (zapísané pred anotáciou)
-├── anotacne_pravidla_novych_dat.md   pravidlá pre vlastný dataset novších správ (osoba 3)
+├── anotacne_pravidla_novych_dat.md   pravidlá anotácie nových dát a zoznam zmien
 ├── datasheet_sablona.md              šablóna datasheetu pre vlastný dataset
-└── protokol_reprodukovatelnosti.md   šablóna protokolu nezávislej reprodukovateľnosti
+└── protokol_reprodukovatelnosti.md   protokol nezávislej reprodukovateľnosti
+data/nove/
+├── nove_spravy_raw.csv               zozbierané správy (vstup pre systémy)
+├── anotacia_A.csv, anotacia_B.csv    dve nezávislé anotácie
+├── zhoda.csv, rozhodnute.csv         kappa po štítkoch a rozhodnutia nezhôd so zdôvodnením
+└── zlaty_standard.csv                výsledné štítky (295 správ, 1 vyradená)
 results/etapa2/
-├── predikcie/<systém>_<split>.csv    predikcie (valid aj test)
+├── predikcie/<systém>_<split>.csv    predikcie (valid, test, nove)
 ├── kandidati/<systém>_<split>.csv    top-10 tried so skóre
-├── logy/<systém>.json                nastavenia a časy behov transformera, voľba pri výbere po štítkoch
-└── chyby/                            vzorka 200 chýb E12kens na anotáciu (anotacia_A.csv, anotacia_B.csv, kluc.csv)
+├── logy/<systém>[_nove].json         nastavenia, časy a verzie behov (pri _nove aj zhoda s uloženými behmi)
+├── llm_cache/<model>.jsonl           všetky odpovede LLM s pravdepodobnosťami
+├── llm/                              vyhodnotenia, detaily a analýza E4
+├── e6/                               skupiny tried a vyhodnotenie E6
+├── chyby/                            vzorka 200 chýb, anotácie, zhoda, rozhodnutia, výsledné kategórie
+└── vyhodnotenie_test.csv, vyhodnotenie_nove.csv
 ```
 
-V gite sú výstupy transformera (behy `E1_`, `E2_`, `E1b_robertabase_s42/43/44`), ktoré sa nedajú rýchlo zopakovať, a výsledné systémy `E0_svm`, `E0_svmvyber`, `E2kens` a `E12kens`. Medzikroky (`E0_svmtit`, ensemble, ablácie E3) vytvorí `src/zostav_systemy.py` a sú v `.gitignore`.
+V gite sú výstupy transformera (behy `E1_`, `E2_`, `E1b_robertabase_s42/43/44`, pre nové dáta `_nove`), odpovede LLM a výsledné systémy. Medzikroky (`E0_svmtit`, ensemble, ablácie E3) vytvorí `src/zostav_systemy.py` a sú v `.gitignore`.
 
 ### Formáty
 
-- **Predikcie:** jeden riadok na správu, stĺpce `id, hazard-category, product-category, hazard, product`; `id` je poradie správy v splite (0 až n − 1).
+- **Predikcie:** jeden riadok na správu, stĺpce `id, hazard-category, product-category, hazard, product`; `id` je poradie správy v splite (0 až n − 1), aj pri nových dátach.
 - **Kandidáti:** pre každú správu a štítok 10 riadkov, stĺpce `id, stitok, poradie, trieda, skore`; `poradie` 1 je najlepšia trieda, `skore` je pri SVM `decision_function`, pri transformeri pravdepodobnosť (väčšie = lepšie).
 - Na ukladanie slúžia `uloz_predikcie` a `uloz_kandidatov` zo `src/spolocne.py`, ktoré formát skontrolujú.
 
-### Spustenie
+### Spustenie bez GPU
+
+Všetky výsledky sa dajú prepočítať z uložených výstupov transformera a odpovedí LLM:
 
 ```bash
 pip install -r requirements.txt
-python src/zostav_systemy.py                    # všetky CPU systémy, asi 1 minúta
-python src/vyhodnot.py --split valid E0_svm E0_svmvyber E2kens E12kens --porovnaj E0_svm --bootstrap 1000
+python src/zostav_systemy.py                    # CPU systémy pre valid a test, asi 1 minúta
+python src/zostav_systemy.py --nove             # to isté pre nové dáta
+python src/vyhodnot.py --split valid E0_svm E0_svmvyber E2kens E12kens E4_Qwen253BInstruct_E12kens_f030_prod \
+    --porovnaj E0_svm --bootstrap 1000
+python src/vyhodnot.py --split test --povolit-test E0_svm E0_svmvyber E2kens E12kens \
+    E4_Qwen253BInstruct_E12kens_f030_prod --porovnaj E0_svm --bootstrap 1000
+python src/vyhodnot.py --split nove --povolit-test E0_svm E0_svmvyber E2kens E12kens \
+    E4_Qwen253BInstruct_E12kens_f030_prod --porovnaj E0_svm --bootstrap 1000
+python src/zhoda.py                             # kappa pre kategórie chýb
+python src/zlaty_standard.py                    # výsledné kategórie chýb a zlatý štandard nových dát
+python src/e6_synonyma.py --vyber               # E6: výber úrovne na valid
 ```
 
-Transformer (GPU): `notebooks/etapa2_transformer_colab.ipynb` na Google Colab, návod v `docs/etapa2/navod_gpu.md`. Lokálne `pip install -r requirements_etapa2.txt` a `python src/e12_transformer.py --help`.
+E4 sa zopakuje z cache bez GPU (všetky odpovede sú uložené), napr. pre test:
 
-Výber pomocou LLM (osoba 2): `python src/e4_llm.py --backend skuska` overí celú cestu bez LLM; so skutočným modelom nastav `LLM_BASE_URL` a `LLM_API_KEY` (API kompatibilné s OpenAI, aj lokálna Ollama) a spusti najprv s `--limit 50`. Odpovede sa ukladajú do `results/etapa2/llm_cache/`, takže opakovaný beh dá rovnaký výsledok bez volaní.
+```bash
+python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split test --kandidati E12kens --k 10 \
+    --max-znakov 1500 --prompt v1 --fuzia 0.3 --stitky-llm product --povolit-test
+```
+
+### Spustenie s GPU
+
+- **Transformer:** `notebooks/etapa2_transformer_colab.ipynb` na Google Colab (T4), návod v `docs/etapa2/navod_gpu.md`; lokálne `pip install -r requirements_etapa2.txt` a `python src/e12_transformer.py --help`.
+- **E4 (LLM):** notebooky `notebooks/etapa2_e4*_datalab.ipynb` na školskom datalabe (Quadro RTX 4000), `pip install -r requirements_e4.txt`; model `Qwen/Qwen2.5-3B-Instruct`, revízia `aa8e72537993ba99e69dfaafa59ed015b17504d1`.
+- **E5 (nové dáta):** `notebooks/etapa2_e5_nove_colab.ipynb` na Colabe zopakuje behy transformera so `--splity nove` (modely sa neukladali; log uvádza zhodu s uloženými behmi), zostaví E12kens a spustí E4.
 
 ### Pravidlá
 
-- Nastavenia, varianty a pravidlá kombinácie sa vyberajú len na `valid`.
-- Test sa vyhodnotí jediný raz na konci pre všetky zmrazené systémy (`--split test --povolit-test`); bez prepínača ho skript odmietne.
-- Transformer: semienka 42, 43, 44; vo výsledných systémoch ensemble semienok.
+- Nastavenia, varianty, pravidlá kombinácie a váha spojenia s LLM sa vyberajú len na `valid`.
+- Test aj nové dáta sa vyhodnocujú jediný raz pre zmrazené systémy (`--povolit-test`); bez prepínača ich skript odmietne.
+- Transformer: semienka 42, 43, 44; vo výsledných systémoch ensemble semienok. Ostatné náhodné kroky `SEED = 42`.
+
+### Licencie nových dát a modelov
+
+- Nové správy pochádzajú z FSA (UK, Open Government Licence v3), FDA (US, public domain) a Government of Canada (Open Government Licence – Canada); podrobnosti v datasheete. *[doplní osoba 3]*
+- Qwen2.5-3B-Instruct je pod licenciou Qwen Research License (len nekomerčné a výskumné použitie); váhy modelu v repozitári nie sú, uložené sú len jeho odpovede.
