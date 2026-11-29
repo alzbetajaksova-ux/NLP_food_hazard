@@ -217,3 +217,20 @@ Pri nových dátach chýbal produkt u A v 5 správach a u oboch v 1 správe. Roz
 
 - **Kategórie chýb:** najčastejšia nezhoda je K proti G pri duplicitných a synonymických triedach (napr. „sauce / sauces“, kuracie triedy); rozhodnuté ako G. Výsledné rozdelenie (`kategorie.csv`): G 82, P 52, Z 16, K 15, I 12, A 10, R 9, N 4. Iná granularita a prekrývajúce sa triedy tvoria 67 % chýb, nie chyby modelu v pravom zmysle.
 - **Zlatý štandard nových dát:** `data/nove/zlaty_standard.csv`, 295 správ (1 vyradená: produkt sa nedá určiť), 20 správ s triedou, ktorá nie je v train. E5 sa vyhodnotí proti nemu (`src/vyhodnot.py --split nove`), vyradená správa sa z predikcií vynechá automaticky.
+
+## E5: vyhodnotenie na nových dátach, 29. 11. 2026
+
+Predikcie: `notebooks/etapa2_e5_nove_colab.ipynb` (Colab, Tesla T4, torch 2.14.1, transformers 5.23.0). Vyhodnotenie raz proti `data/nove/zlaty_standard.csv` (295 správ), bootstrap 1000. Tabuľky sú v `results/etapa2/vyhodnotenie_nove.csv` a `results/etapa2/llm/vyhodnotenie_nove.csv`.
+
+| Systém | ST1 | ST2 | ST1 − E0_svm | ST2 − E0_svm |
+|---|---|---|---|---|
+| E0_svm | 0,688 | 0,383 | – | – |
+| E0_svmvyber | 0,670 | 0,416 | −0,018 [−0,072; +0,017] | +0,033 [+0,022; +0,048] |
+| E2kens | 0,669 | 0,416 | −0,019 [−0,076; +0,016] | +0,033 [+0,022; +0,048] |
+| E12kens | 0,669 | 0,512 | −0,019 [−0,076; +0,016] | +0,129 [+0,081; +0,177] |
+| **E4_Qwen253BInstruct_E12kens_f030_prod** | 0,669 | **0,550** | −0,019 [−0,076; +0,016] | **+0,168 [+0,122; +0,215]** |
+
+- **ST2:** zlepšenie sa na nových dátach potvrdilo a je väčšie ako na teste (E12kens +0,129 oproti +0,090 na teste). E4 je oproti E12kens lepší o +0,038 [+0,025; +0,054] (na teste +0,012). Správny produkt je medzi top-10 kandidátmi E12kens v 75,6 % správ.
+- **ST1:** na nových dátach je najlepší baseline E0_svm; rozdiel ostatných systémov −0,019 má interval cez nulu. Rovnako ako na teste sa zlepšenie v ST1 nepotvrdilo.
+- **Reprodukovateľnosť transformera:** modely sa neukladali, behy sa zopakovali s rovnakým nastavením a semienkom na inom stroji (Colab T4, iná verzia torch). Predikcie zopakovaných behov sa s uloženými zhodujú v 98,5 až 99,7 % správ pri hazard-category (E2), 92,6 až 94,5 % pri hazard a 72 až 81 % pri product (E1b); F1 na valid sa líši najviac o 0,046 a najlepšia epocha niekedy vyšla inak. E5 teda hodnotí ten istý postup s nanovo natrénovanými váhami, nie bit po bite tie isté modely. V správe to treba uviesť ako obmedzenie (GPU nie je úplne deterministické).
+- Zostavenie z uložených výstupov transformera (`python src/zostav_systemy.py --nove`) dáva E12kens pre nové dáta bit po bite rovnaké ako na Colabe. Cache LLM má 592 nových záznamov, pôvodné sa nezmenili.

@@ -1,0 +1,593 @@
+id,stitok,spravna,poradie_spravnej,kandidat_1,llm_poradie,llm_vyber,p_llm,p_kandidat_1,p_mimo_pismen,tokeny,vysledok
+0,hazard,,0,celery and products thereof,5,allergens,0.999576,0.0,0.0,414,celery and products thereof
+0,product,,0,potato chips,7,flavoured potato chips,0.999999,0.0,0.0,398,potato chips
+1,hazard,,0,glass fragment,1,glass fragment,0.999996,0.999996,0.0,325,glass fragment
+1,product,,0,garlic pickle,4,pickled beetroot,0.999417,0.0,0.0,323,garlic pickle
+2,hazard,,0,other not classified hazards for foreign bodies,3,foreign bodies,0.997368,0.002632,0.0,295,other not classified hazards for foreign bodies
+2,product,,0,mashed chickpeas (hummus),1,mashed chickpeas (hummus),1.0,1.0,0.0,291,mashed chickpeas (hummus)
+3,hazard,,0,plastic fragment,1,plastic fragment,0.999999,0.999999,0.0,364,plastic fragment
+3,product,,0,ice cream,9,ice sticks,0.999994,0.0,0.0,354,ice cream
+4,hazard,,0,glass fragment,1,glass fragment,1.0,1.0,0.0,316,glass fragment
+4,product,,0,drinking chocolate powder,2,chocolate,0.999016,0.0,0.0,306,chocolate
+5,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.518339,0.518339,1.3e-05,362,peanuts and products thereof
+5,product,,0,dip-sauce,1,dip-sauce,0.983609,0.983609,1e-06,355,dip-sauce
+6,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,341,plastic fragment
+6,product,,0,Fishes not identified,2,protein balls,0.999996,4e-06,-0.0,321,protein balls
+7,hazard,,0,milk and products thereof,1,milk and products thereof,0.999329,0.999329,-0.0,386,milk and products thereof
+7,product,,0,lokoum,1,lokoum,0.531027,0.531027,3e-06,372,lokoum
+8,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,329,salmonella
+8,product,,0,Precooked cooked pork meat products,5,eggs and egg products,0.999729,0.0,0.0,325,Precooked cooked pork meat products
+9,hazard,,0,incorrect use by dates,1,incorrect use by dates,1.0,1.0,0.0,497,incorrect use by dates
+9,product,,0,other not classified meat products,2,bakery products,0.995874,0.0,0.0,488,bakery products
+10,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,337,plastic fragment
+10,product,,0,salt,1,salt,0.999997,0.999997,0.0,319,salt
+11,hazard,,0,cereals containing gluten and products thereof,9,allergens,0.999544,0.0,0.0,392,cereals containing gluten and products thereof
+11,product,,0,snacks (various),1,snacks (various),0.565336,0.565336,2e-06,376,snacks (various)
+12,hazard,,0,peanuts and products thereof,9,mustard and products thereof,0.9996,2e-06,1e-06,462,peanuts and products thereof
+12,product,,0,curry,3,spices,0.994915,0.0,0.0,443,curry
+13,hazard,,0,metal fragment,1,metal fragment,0.999999,0.999999,0.0,346,metal fragment
+13,product,,0,cookies,4,various bakery products,0.814031,0.00933,0.0,328,cookies
+14,hazard,,0,cereals containing gluten and products thereof,1,cereals containing gluten and products thereof,0.776512,0.776512,0.0,369,cereals containing gluten and products thereof
+14,product,,0,desserts,9,wheat,0.990587,0.0,0.0,364,wheat
+15,hazard,,0,milk and products thereof,1,milk and products thereof,0.999905,0.999905,0.0,363,milk and products thereof
+15,product,,0,pastry tartlets,1,pastry tartlets,1.0,1.0,0.0,364,pastry tartlets
+16,hazard,,0,cereals containing gluten and products thereof,8,insufficient labelling/documentation,0.968985,0.0,0.0,452,cereals containing gluten and products thereof
+16,product,,0,biscuits,1,biscuits,0.462649,0.462649,0.000577,437,biscuits
+17,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.859653,0.859653,1e-06,562,peanuts and products thereof
+17,product,,0,sauce,2,prepared dishes and snacks,0.942768,2e-06,1e-06,548,prepared dishes and snacks
+18,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,559,listeria monocytogenes
+18,product,,0,cheese,3,cheese products,1.0,0.0,0.0,547,cheese
+19,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,359,plastic fragment
+19,product,,0,chicken dippers,1,chicken dippers,1.0,1.0,-0.0,352,chicken dippers
+20,hazard,,0,milk and products thereof,1,milk and products thereof,0.999884,0.999884,0.0,346,milk and products thereof
+20,product,,0,pasta sauce,1,pasta sauce,1.0,1.0,-0.0,335,pasta sauce
+21,hazard,,0,milk and products thereof,1,milk and products thereof,0.993364,0.993364,0.0,376,milk and products thereof
+21,product,,0,protein drink,2,nutrition shake,1.0,0.0,-0.0,371,nutrition shake
+22,hazard,,0,escherichia coli,1,escherichia coli,0.699254,0.699254,0.0,355,escherichia coli
+22,product,,0,mashed chickpeas (hummus),1,mashed chickpeas (hummus),1.0,1.0,0.0,348,mashed chickpeas (hummus)
+23,hazard,,0,glass fragment,1,glass fragment,1.0,1.0,0.0,306,glass fragment
+23,product,,0,olives,1,olives,1.0,1.0,0.0,303,olives
+24,hazard,,0,milk and products thereof,5,undeclared constituent,0.51911,0.29578,0.0,352,milk and products thereof
+24,product,,0,cereal bars,6,bars,0.999932,0.0,0.0,342,cereal bars
+25,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.999839,0.999839,-0.0,411,peanuts and products thereof
+25,product,,0,spice mix,1,spice mix,0.999804,0.999804,-0.0,392,spice mix
+26,hazard,,0,cereals containing gluten and products thereof,5,insufficient labelling/documentation,0.830209,0.0,0.0,406,cereals containing gluten and products thereof
+26,product,,0,honey,1,honey,0.927017,0.927017,1e-06,388,honey
+27,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.937446,0.937446,5e-06,562,peanuts and products thereof
+27,product,,0,sauce,4,spice mixture,0.888173,0.0,1e-06,541,seasoning
+28,hazard,,0,incorrect use by dates,7,labelling/misdescription,0.984881,0.008259,1e-06,351,incorrect use by dates
+28,product,,0,prawns,1,prawns,0.999998,0.999998,0.0,343,prawns
+29,hazard,,0,incorrect use by dates,9,incorrect labeling,0.999964,9e-06,-0.0,326,incorrect use by dates
+29,product,,0,onions,6,prepared dish,0.997329,0.0,0.0,310,onions
+30,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,429,listeria monocytogenes
+30,product,,0,precooked cooked beef meat products,2,thermal processed beef meat,0.999999,1e-06,0.0,417,precooked cooked beef meat products
+31,hazard,,0,milk and products thereof,5,undeclared constituent,0.995358,0.000173,0.0,340,milk and products thereof
+31,product,,0,crisps,1,crisps,1.0,1.0,0.0,333,crisps
+32,hazard,,0,milk and products thereof,6,undeclared constituent,0.998149,0.000325,0.0,387,milk and products thereof
+32,product,,0,pork sausage,9,"meat, egg and dairy products",0.422548,0.000954,3e-06,391,pork sausage
+33,hazard,,0,cereals containing gluten and products thereof,4,allergens,0.999989,4e-06,-0.0,478,cereals containing gluten and products thereof
+33,product,,0,beer,5,non-alcoholic beer,0.99604,0.003375,0.0,462,beer
+34,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,309,metal fragment
+34,product,,0,ice cream,2,ices and desserts,0.992863,0.007121,-0.0,296,ice cream
+35,hazard,,0,incorrect labeling,10,misbranding,0.841019,2.2e-05,1.4e-05,396,incorrect labeling
+35,product,,0,feta cheese,4,flavoured soft drink,0.960353,0.0,0.0,381,feta cheese
+36,hazard,,0,peanuts and products thereof,9,labelling/misdescription,0.478431,0.449444,1.8e-05,528,peanuts and products thereof
+36,product,,0,sauces,1,sauces,0.996626,0.996626,0.0,505,sauces
+37,hazard,,0,soybeans and products thereof,1,soybeans and products thereof,0.999998,0.999998,0.0,404,soybeans and products thereof
+37,product,,0,cakes,1,cakes,0.999975,0.999975,0.0,375,cakes
+38,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,308,metal fragment
+38,product,,0,soup,1,soup,1.0,1.0,0.0,296,soup
+39,hazard,,0,insects,1,insects,0.999997,0.999997,0.0,313,insects
+39,product,,0,snack mix,9,fruit mix,0.999991,0.0,0.0,294,fruit mix
+40,hazard,,0,cereals containing gluten and products thereof,8,allergens,0.999673,1e-06,0.0,404,cereals containing gluten and products thereof
+40,product,,0,granola,1,granola,1.0,1.0,0.0,391,granola
+41,hazard,,0,sulphur dioxide and sulphites,1,sulphur dioxide and sulphites,1.0,1.0,0.0,379,sulphur dioxide and sulphites
+41,product,,0,chocolate dessert,10,chocolates,0.614601,0.0,1e-06,355,bakery products
+42,hazard,,0,milk and products thereof,1,milk and products thereof,0.999994,0.999994,0.0,394,milk and products thereof
+42,product,,0,frozen pizza,2,pizza,1.0,0.0,0.0,385,pizza
+43,hazard,,0,milk and products thereof,5,undeclared constituent,0.997009,1e-05,0.0,359,milk and products thereof
+43,product,,0,flavoured potato chips,6,potato chips,0.999958,1e-06,-0.0,351,potato chips
+44,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,360,plastic fragment
+44,product,,0,coriander,9,spice mix,0.999973,0.0,0.0,345,coriander
+45,hazard,,0,pistachio nut,1,pistachio nut,1.0,1.0,0.0,372,pistachio nut
+45,product,,0,biscuits,1,biscuits,1.0,1.0,0.0,355,biscuits
+46,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,374,plastic fragment
+46,product,,0,fish products,2,pet feed,0.999982,1e-06,0.0,373,pet feed
+47,hazard,,0,incorrect use by dates,1,incorrect use by dates,0.999943,0.999943,0.0,406,incorrect use by dates
+47,product,,0,spicy chicken skewers,8,frozen ready to cook chicken,0.999912,0.0,0.0,392,frozen ready to cook chicken
+48,hazard,,0,milk and products thereof,1,milk and products thereof,0.999602,0.999602,0.0,359,milk and products thereof
+48,product,,0,corn,10,precooked cooked beef meat products,0.890215,0.0,0.0,349,corn
+49,hazard,,0,other not classified,2,foreign bodies,1.0,0.0,0.0,310,other not classified
+49,product,,0,corn,2,breakfast cereals,0.834941,0.0,0.0,293,breakfast cereals
+50,hazard,,0,almond,1,almond,0.999895,0.999895,0.0,312,almond
+50,product,,0,prebaked apple pies,1,prebaked apple pies,0.855602,0.855602,0.0,304,prebaked apple pies
+51,hazard,,0,escherichia coli,2,pathogenic bacteria,0.993307,0.006693,0.0,433,escherichia coli
+51,product,,0,raw milk,1,raw milk,1.0,1.0,0.0,419,raw milk
+52,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.999997,0.999997,-0.0,468,peanuts and products thereof
+52,product,,0,curry,2,mustard,0.357847,8e-06,0.000154,449,mustard
+53,hazard,,0,milk and products thereof,3,allergens,0.904628,1e-06,0.0,433,milk and products thereof
+53,product,,0,frozen hash browns,4,potato croquettes,0.905245,0.004604,0.0,428,frozen hash browns
+54,hazard,,0,cereals containing gluten and products thereof,1,cereals containing gluten and products thereof,0.999998,0.999998,0.0,353,cereals containing gluten and products thereof
+54,product,,0,barbecue sauce,8,potato chips,0.997199,0.0,0.0,342,barbecue sauce
+55,hazard,,0,milk and products thereof,6,undeclared constituent,0.931325,0.000441,1e-06,359,milk and products thereof
+55,product,,0,millet porridge,9,flavoured milk,0.995449,0.000551,1e-06,353,millet porridge
+56,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.995505,0.995505,0.0,568,peanuts and products thereof
+56,product,,0,garlic powder,1,garlic powder,1.0,1.0,0.0,570,garlic powder
+57,hazard,,0,eggs and products thereof,8,undeclared constituent,0.999956,1.8e-05,0.0,360,eggs and products thereof
+57,product,,0,chicken preparations,10,frozen prepared dish of chicken tikka masala with pilau rice,0.751567,1.4e-05,2.8e-05,373,chicken preparations
+58,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.996878,0.996878,0.0,557,peanuts and products thereof
+58,product,,0,mustard,6,prepared dishes and snacks,0.422076,0.000282,3.6e-05,543,mustard
+59,hazard,,0,cereals containing gluten and products thereof,5,allergens,0.973987,0.0,0.0,449,cereals containing gluten and products thereof
+59,product,,0,cookies,1,cookies,0.99962,0.99962,0.0,427,cookies
+60,hazard,,0,milk and products thereof,6,undeclared constituent,0.851542,0.004468,1.1e-05,408,milk and products thereof
+60,product,,0,bread,1,bread,0.986102,0.986102,0.0,400,bread
+61,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,435,listeria monocytogenes
+61,product,,0,pork preparation,1,pork preparation,1.0,1.0,0.0,424,pork preparation
+62,hazard,,0,brazil nut,1,brazil nut,0.992963,0.992963,0.0,367,brazil nut
+62,product,,0,muesli,9,breakfast cereals,0.998438,0.001549,-0.0,355,muesli
+63,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,1.0,1.0,0.0,409,sesame seeds and products thereof
+63,product,,0,sesame paste,5,halva,0.999999,0.0,0.0,397,halva
+64,hazard,,0,milk and products thereof,5,undeclared constituent,0.878109,0.006704,0.0,382,milk and products thereof
+64,product,,0,crisps,1,crisps,1.0,1.0,0.0,371,crisps
+65,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,389,listeria monocytogenes
+65,product,,0,oats,5,breakfast cereals,0.993698,3e-06,0.0,370,oats
+66,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.997946,0.997946,1e-06,367,peanuts and products thereof
+66,product,,0,cookies,1,cookies,0.999999,0.999999,-0.0,351,cookies
+67,hazard,,0,cashew,1,cashew,0.748833,0.748833,0.0,481,cashew
+67,product,,0,cashew,2,prepared dish,0.999985,0.0,0.0,456,prepared dish
+68,hazard,,0,metal fragment,1,metal fragment,0.999999,0.999999,0.0,620,metal fragment
+68,product,,0,pastry products,1,pastry products,1.0,1.0,0.0,606,pastry products
+69,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,312,metal fragment
+69,product,,0,crackers,2,various bakery products,0.999998,0.0,-0.0,293,various bakery products
+70,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,340,salmonella
+70,product,,0,cheddar cheese,1,cheddar cheese,0.999287,0.999287,0.0,328,cheddar cheese
+71,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.999848,0.999848,-0.0,579,peanuts and products thereof
+71,product,,0,sauces,10,dip-sauce,0.999847,1e-06,0.0,562,sauces
+72,hazard,,0,milk and products thereof,1,milk and products thereof,0.840003,0.840003,0.0,365,milk and products thereof
+72,product,,0,sauce,3,cooking sauce,0.999694,0.000305,-0.0,354,cooking sauce
+73,hazard,,0,milk and products thereof,1,milk and products thereof,0.890279,0.890279,0.0,364,milk and products thereof
+73,product,,0,potato chips,3,crisps,0.999998,2e-06,0.0,360,crisps
+74,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,437,listeria monocytogenes
+74,product,,0,chorizo,5,chorizo sausage,0.803172,0.0,0.0,428,chorizo
+75,hazard,,0,microbiological contamination,1,microbiological contamination,1.0,1.0,0.0,277,microbiological contamination
+75,product,,0,appetizers,2,garlic powder,0.999993,0.0,0.0,273,garlic powder
+76,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,406,listeria monocytogenes
+76,product,,0,cheese,2,goat cheese,0.999996,4e-06,-0.0,391,goat cheese
+77,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.97196,0.97196,4e-06,455,peanuts and products thereof
+77,product,,0,prepared dishes and snacks,4,dried beef meat,0.555723,0.288305,5e-06,438,prepared dishes and snacks
+78,hazard,,0,soybeans and products thereof,10,undeclared constituent,0.998185,0.0,0.0,430,soybeans and products thereof
+78,product,,0,pastry tartlets,1,pastry tartlets,1.0,1.0,0.0,404,pastry tartlets
+79,hazard,,0,milk and products thereof,8,allergens,0.925798,3.4e-05,2e-06,345,milk and products thereof
+79,product,,0,breakfast cereals,3,confectionery for decoration,0.986363,0.0,0.0,330,confectionery for decoration
+80,hazard,,0,peanuts and products thereof,7,undeclared constituent,0.938256,0.001502,7e-06,453,peanuts and products thereof
+80,product,,0,garlic powder,1,garlic powder,0.999987,0.999987,0.0,454,garlic powder
+81,hazard,,0,eggs and products thereof,9,undeclared constituent,0.999927,0.0,-0.0,316,eggs and products thereof
+81,product,,0,cakes,1,cakes,0.999999,0.999999,0.0,301,cakes
+82,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,301,plastic fragment
+82,product,,0,mashed chickpeas (hummus),1,mashed chickpeas (hummus),1.0,1.0,0.0,294,mashed chickpeas (hummus)
+83,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,453,salmonella
+83,product,,0,liquid egg white,2,dietary supplement,1.0,0.0,0.0,439,dietary supplement
+84,hazard,,0,high content of vitamins,1,high content of vitamins,1.0,1.0,0.0,524,high content of vitamins
+84,product,,0,dietary supplement,2,food supplement,0.992183,0.007816,0.0,521,dietary supplement
+85,hazard,,0,milk and products thereof,1,milk and products thereof,0.999867,0.999867,0.0,358,milk and products thereof
+85,product,,0,chicken based products,10,frozen fried rice,0.858385,1e-06,1.6e-05,352,chicken based products
+86,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,381,metal fragment
+86,product,,0,fruit juice,9,orange juice,0.993737,0.002622,1e-06,363,fruit juice
+87,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,1.0,1.0,0.0,410,sesame seeds and products thereof
+87,product,,0,noodles,1,noodles,1.0,1.0,0.0,398,noodles
+88,hazard,,0,milk and products thereof,4,undeclared constituent,0.988592,1e-06,0.0,440,milk and products thereof
+88,product,,0,onions,8,prepared dish,0.999999,0.0,0.0,434,onions
+89,hazard,,0,moulds,1,moulds,1.0,1.0,0.0,283,moulds
+89,product,,0,drinking chocolate powder,7,desserts,0.999894,0.0,0.0,273,drinking chocolate powder
+90,hazard,,0,eggs and products thereof,8,undeclared constituent,0.999771,0.0,0.0,426,eggs and products thereof
+90,product,,0,ready to eat - cook meals,10,prepared dishes,0.769411,1.6e-05,3e-06,417,ready to eat - cook meals
+91,hazard,,0,incorrect use by dates,4,incorrect labeling,0.99959,3.3e-05,0.0,340,incorrect use by dates
+91,product,,0,ready-to-eat seafood sticks,1,ready-to-eat seafood sticks,1.0,1.0,0.0,333,ready-to-eat seafood sticks
+92,hazard,,0,eggs and products thereof,9,allergens,0.999983,2e-06,0.0,353,eggs and products thereof
+92,product,,0,salad dressing,1,salad dressing,0.99999,0.99999,0.0,346,salad dressing
+93,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,362,plastic fragment
+93,product,,0,prepared dish,3,frozen dumplings with pork,1.0,0.0,0.0,359,frozen dumplings with pork
+94,hazard,,0,eggs and products thereof,9,undeclared constituent,0.999998,0.0,0.0,371,eggs and products thereof
+94,product,,0,chocolates,2,crisps,0.999995,0.0,-0.0,367,crisps
+95,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,394,metal fragment
+95,product,,0,ready to eat - cook meals,5,prepared dishes and snacks,0.999491,0.0,1e-06,392,ready to eat - cook meals
+96,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.99017,0.99017,0.0,497,peanuts and products thereof
+96,product,,0,sauces,9,barbecue sauce,0.93081,5.7e-05,2.7e-05,477,sauces
+97,hazard,,0,milk and products thereof,1,milk and products thereof,0.999992,0.999992,0.0,357,milk and products thereof
+97,product,,0,baguettes,7,pig meat - pork,0.955242,0.0,0.0,355,pig meat - pork
+98,hazard,,0,crustaceans and products thereof,1,crustaceans and products thereof,0.999994,0.999994,0.0,415,crustaceans and products thereof
+98,product,,0,ready to eat - cook meals,10,chicken based products,0.717225,5e-06,9e-06,410,ready to eat - cook meals
+99,hazard,,0,other not classified,2,e 425 - konjac unauthorised,0.997593,0.002397,0.0,446,other not classified
+99,product,,0,jellies,1,jellies,1.0,1.0,-0.0,425,jellies
+100,hazard,,0,other not classified,2,foreign bodies,0.997979,0.001064,2e-06,600,other not classified
+100,product,,0,jellies,5,fruit snacks,0.76681,0.226668,1e-06,588,jellies
+101,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,537,listeria monocytogenes
+101,product,,0,soft cheese,6,various cheeses,0.692221,1e-06,2e-06,528,various cheeses
+102,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,287,salmonella
+102,product,,0,nuts,5,mixed nuts,0.999999,0.0,0.0,270,nuts
+103,hazard,,0,chemical compound (unauthorised),1,chemical compound (unauthorised),0.999925,0.999925,-0.0,216,chemical compound (unauthorised)
+103,product,,0,tilapia,8,frozen fish products,0.99824,4e-06,0.0,220,tilapia
+104,hazard,,0,milk and products thereof,3,allergens,0.995668,0.0,0.0,203,milk and products thereof
+104,product,,0,pastry products,8,various prepared dishes,0.887202,0.0,0.0,202,various prepared dishes
+105,hazard,,0,insects,1,insects,1.0,1.0,0.0,203,insects
+105,product,,0,dates,1,dates,1.0,1.0,0.0,196,dates
+106,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,417,listeria monocytogenes
+106,product,,0,fresh mushrooms,3,golden enoki mushrooms,0.951137,0.0,0.0,411,fresh mushrooms
+107,hazard,,0,bulging packaging,1,bulging packaging,0.999333,0.999333,0.0,225,bulging packaging
+107,product,,0,appetizers,4,dressing sauces,0.990827,0.0,-0.0,214,dressing sauces
+108,hazard,,0,insects,1,insects,1.0,1.0,0.0,754,insects
+108,product,,0,basil,1,basil,1.0,1.0,0.0,761,basil
+109,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,470,metal fragment
+109,product,,0,wraps,1,wraps,0.658857,0.658857,3e-06,457,wraps
+110,hazard,,0,milk and products thereof,1,milk and products thereof,0.992774,0.992774,0.0,383,milk and products thereof
+110,product,,0,frozen ready to cook chicken,4,pastry products,0.971786,0.0,1e-06,384,pastry products
+111,hazard,,0,cronobacter spp,1,cronobacter spp,1.0,1.0,0.0,481,cronobacter spp
+111,product,,0,baby food,2,breakfast cereals,0.777296,0.0,0.0,471,breakfast cereals
+112,hazard,,0,eggs and products thereof,8,allergens,0.999994,4e-06,0.0,452,eggs and products thereof
+112,product,,0,crabs,3,various prepared dishes,0.99553,0.0,0.0,452,crabs
+113,hazard,,0,staphylococcus,6,pathogenic bacteria,0.956428,0.043356,0.0,556,staphylococcus
+113,product,,0,cheese,9,soft cheese,0.946946,1.1e-05,2e-06,531,cheese
+114,hazard,,0,insects,1,insects,1.0,1.0,0.0,207,insects
+114,product,,0,parsley,3,cereal bars,0.999959,0.0,0.0,194,cereal bars
+115,hazard,,0,other not classified,2,foreign bodies,0.99986,0.000109,0.0,327,other not classified
+115,product,,0,tea drink,6,tahini (sesame paste),0.770368,0.000874,0.000379,323,tahini (sesame paste)
+116,hazard,,0,bulging packaging,9,altered organoleptic characteristics,0.999982,1.7e-05,0.0,204,bulging packaging
+116,product,,0,cider,9,apple juice,0.66162,0.002462,0.0,195,cider
+117,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,413,listeria monocytogenes
+117,product,,0,salmon,1,salmon,1.0,1.0,0.0,395,salmon
+118,hazard,,0,mustard and products thereof,1,mustard and products thereof,1.0,1.0,0.0,358,mustard and products thereof
+118,product,,0,frozen pizza,2,pizza,0.999997,0.0,0.0,349,pizza
+119,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,257,plastic fragment
+119,product,,0,energy drink,1,energy drink,0.999999,0.999999,-0.0,258,energy drink
+120,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,1e-06,243,metal fragment
+120,product,,0,thermal processed pork meat,5,jerky products,1.0,0.0,0.0,237,jerky products
+121,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,239,salmonella
+121,product,,0,pistachio nuts,1,pistachio nuts,1.0,1.0,0.0,226,pistachio nuts
+122,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,816,metal fragment
+122,product,,0,bread,1,bread,0.995907,0.995907,0.0,806,bread
+123,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,449,salmonella
+123,product,,0,pistachio nuts,1,pistachio nuts,1.0,1.0,0.0,436,pistachio nuts
+124,hazard,,0,yeasts,1,yeasts,1.0,1.0,0.0,234,yeasts
+124,product,,0,beer,1,beer,1.0,1.0,-0.0,218,beer
+125,hazard,,0,bad smell / off odor,6,altered organoleptic characteristics,0.944988,0.055005,0.0,211,bad smell / off odor
+125,product,,0,cheese,2,cream cheese,1.0,0.0,-0.0,198,cream cheese
+126,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,818,salmonella
+126,product,,0,salami,9,smoked sausage,0.969928,0.000278,1.7e-05,806,salami
+127,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,402,salmonella
+127,product,,0,pistachio nuts,1,pistachio nuts,1.0,1.0,0.0,388,pistachio nuts
+128,hazard,,0,cereals containing gluten and products thereof,5,allergens,0.997525,0.002473,0.0,500,cereals containing gluten and products thereof
+128,product,,0,tuna,1,tuna,0.999997,0.999997,-0.0,486,tuna
+129,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,414,salmonella
+129,product,,0,baklava,1,baklava,1.0,1.0,0.0,408,baklava
+130,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,564,metal fragment
+130,product,,0,potatoes,1,potatoes,0.999999,0.999999,0.0,555,potatoes
+131,hazard,,0,cereals containing gluten and products thereof,5,allergens,0.999898,0.0,-0.0,352,cereals containing gluten and products thereof
+131,product,,0,dried chilli peppers,10,sliced bread,0.999124,0.0,1e-06,339,sliced bread
+132,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,422,listeria monocytogenes
+132,product,,0,sausage,7,prepared dishes and snacks,0.926275,0.0,2e-06,416,sausage
+133,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,392,salmonella
+133,product,,0,macadamia nuts,1,macadamia nuts,1.0,1.0,0.0,376,macadamia nuts
+134,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,417,salmonella
+134,product,,0,milk chocolates,8,confectionery,0.997471,1.7e-05,0.0,402,milk chocolates
+135,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,916,salmonella
+135,product,,0,eggs,9,eggs and egg products,0.999808,0.0,-0.0,914,eggs
+136,hazard,,0,high content of cyanide,1,high content of cyanide,1.0,1.0,0.0,355,high content of cyanide
+136,product,,0,apricot kernels,1,apricot kernels,0.909905,0.909905,0.0,334,apricot kernels
+137,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,453,listeria monocytogenes
+137,product,,0,cheese,9,cow milk cheese,0.612765,0.218488,4e-06,441,cheese
+138,hazard,,0,cereals containing gluten and products thereof,4,allergens,0.999999,0.0,-0.0,363,cereals containing gluten and products thereof
+138,product,,0,soup,1,soup,1.0,1.0,0.0,350,soup
+139,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,216,metal fragment
+139,product,,0,frozen pizza,6,assorted bread roll selection,0.93788,0.0,0.0,203,frozen pizza
+140,hazard,,0,cereals containing gluten and products thereof,7,incorrect labeling,0.742984,0.0,0.0,361,cereals containing gluten and products thereof
+140,product,,0,quorn preparation,10,biscuits,0.95791,0.0,0.0,344,quorn preparation
+141,hazard,,0,labelling/misdescription,3,milk and products thereof,0.999972,0.0,0.0,433,labelling/misdescription
+141,product,,0,infant formula,1,infant formula,1.0,1.0,0.0,418,infant formula
+142,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,161,salmonella
+142,product,,0,lemonade (lemon soda),7,pastry tartlets,1.0,0.0,0.0,152,pastry tartlets
+143,hazard,,0,peanuts and products thereof,2,crustaceans and products thereof,0.999998,0.0,-0.0,310,peanuts and products thereof
+143,product,,0,chicken noodle soup,5,prepared dishes and snacks,0.668116,0.0,2e-06,289,chicken noodle soup
+144,hazard,,0,other,6,damaged packaging,0.995504,0.0,-0.0,497,other
+144,product,,0,flour,6,white bread flour,0.999953,3.8e-05,0.0,483,flour
+145,hazard,,0,eggs and products thereof,1,eggs and products thereof,0.999999,0.999999,0.0,397,eggs and products thereof
+145,product,,0,crackers,1,crackers,0.833845,0.833845,0.0,383,crackers
+146,hazard,,0,milk and products thereof,9,labelling/misdescription,0.999961,0.0,0.0,250,milk and products thereof
+146,product,,0,cheese,5,cheddar cheese,1.0,0.0,0.0,238,cheese
+147,hazard,,0,insects,1,insects,1.0,1.0,0.0,186,insects
+147,product,,0,cakes,3,baking mix,1.0,0.0,0.0,178,baking mix
+148,hazard,,0,milk and products thereof,6,undeclared constituent,0.535331,0.001551,6e-06,245,milk and products thereof
+148,product,,0,chocolates,1,chocolates,0.902025,0.902025,2e-06,234,chocolates
+149,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,159,salmonella
+149,product,,0,pickled cucumber,10,salad dressing,0.943082,0.0,0.0,141,pickled cucumber
+150,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,263,metal fragment
+150,product,,0,sausage,5,pepperoni,0.896245,0.0,0.0,250,smoked sausage
+151,hazard,,0,norovirus,1,norovirus,1.0,1.0,0.0,461,norovirus
+151,product,,0,oysters,1,oysters,1.0,1.0,0.0,453,oysters
+152,hazard,,0,eggs and products thereof,1,eggs and products thereof,1.0,1.0,0.0,295,eggs and products thereof
+152,product,,0,cookies,4,bakery products,0.585969,0.276792,5e-06,282,cookies
+153,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.999892,0.999892,0.0,326,peanuts and products thereof
+153,product,,0,almond products,6,"nuts, nut products and seeds",0.992713,0.002461,5e-06,306,almond products
+154,hazard,,0,hazelnut,1,hazelnut,1.0,1.0,0.0,209,hazelnut
+154,product,,0,milk chocolates,6,chocolates,0.999948,3.1e-05,0.0,197,milk chocolates
+155,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.784453,0.784453,0.000186,316,peanuts and products thereof
+155,product,,0,cookies,1,cookies,1.0,1.0,-0.0,294,cookies
+156,hazard,,0,bone fragment,1,bone fragment,1.0,1.0,0.0,236,bone fragment
+156,product,,0,cooked chicken,1,cooked chicken,1.0,1.0,0.0,225,cooked chicken
+157,hazard,,0,other not classified,2,contaminant,0.637029,0.362968,0.0,438,other not classified
+157,product,,0,energy drink,2,drink powder,1.0,0.0,-0.0,437,energy drink
+158,hazard,,0,milk and products thereof,8,undeclared constituent,0.999767,0.000223,0.0,197,milk and products thereof
+158,product,,0,cookies,5,confectionery,0.999525,0.0,0.0,192,cookies
+159,hazard,,0,sulphur dioxide and sulphites,1,sulphur dioxide and sulphites,1.0,1.0,-0.0,225,sulphur dioxide and sulphites
+159,product,,0,cider,1,cider,0.999842,0.999842,0.0,193,cider
+160,hazard,,0,cereals containing gluten and products thereof,5,allergens,1.0,0.0,0.0,192,cereals containing gluten and products thereof
+160,product,,0,cakes,5,confectionery,0.999027,0.0,0.0,187,cakes
+161,hazard,,0,eggs and products thereof,1,eggs and products thereof,1.0,1.0,0.0,307,eggs and products thereof
+161,product,,0,buns,1,buns,1.0,1.0,0.0,292,buns
+162,hazard,,0,moulds,1,moulds,1.0,1.0,0.0,228,moulds
+162,product,,0,biscuits,6,bakery products,0.969678,0.030211,0.0,215,biscuits
+163,hazard,,0,sulphur dioxide and sulphites,1,sulphur dioxide and sulphites,1.0,1.0,-0.0,232,sulphur dioxide and sulphites
+163,product,,0,shrimps,1,shrimps,0.955316,0.955316,0.0,211,shrimps
+164,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,485,listeria monocytogenes
+164,product,,0,cheddar cheese,4,raw milk cheese,0.999191,0.0,-0.0,476,cheddar cheese
+165,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,979,metal fragment
+165,product,,0,bread and products therefor,1,bread and products therefor,0.997708,0.997708,1e-06,967,bread and products therefor
+166,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,424,salmonella
+166,product,,0,pumpkin seeds,1,pumpkin seeds,1.0,1.0,0.0,414,pumpkin seeds
+167,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,261,salmonella
+167,product,,0,cakes,9,bakery products,0.999814,0.0,0.0,246,cakes
+168,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,388,salmonella
+168,product,,0,halva,1,halva,0.880444,0.880444,-0.0,388,halva
+169,hazard,,0,eggs and products thereof,8,crustaceans and products thereof,0.996113,3e-06,0.0,614,eggs and products thereof
+169,product,,0,dumplings,1,dumplings,0.959118,0.959118,0.0,602,dumplings
+170,hazard,,0,other,9,undeclared additive,0.999999,0.0,0.0,224,other
+170,product,,0,basil pesto sauce,1,basil pesto sauce,1.0,1.0,0.0,218,basil pesto sauce
+171,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,418,salmonella
+171,product,,0,pistachio nuts,1,pistachio nuts,1.0,1.0,0.0,404,pistachio nuts
+172,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,476,salmonella
+172,product,,0,yoghurt,2,yogurt raisins,0.754868,0.24507,1e-06,468,yoghurt
+173,hazard,,0,chemical compound (unauthorised),1,chemical compound (unauthorised),0.998664,0.998664,0.0,279,chemical compound (unauthorised)
+173,product,,0,shrimps,1,shrimps,1.0,1.0,0.0,267,shrimps
+174,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,450,salmonella
+174,product,,0,pickled cucumber,7,courgettes,0.999999,0.0,0.0,438,pickled cucumber
+175,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,217,salmonella
+175,product,,0,pistachio nuts,1,pistachio nuts,1.0,1.0,0.0,203,pistachio nuts
+176,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,898,salmonella
+176,product,,0,pistachio nuts,1,pistachio nuts,0.972559,0.972559,3e-06,880,pistachio nuts
+177,hazard,,0,pieces of wood,1,pieces of wood,1.0,1.0,0.0,284,pieces of wood
+177,product,,0,chicken based products,4,chicken breast,0.677534,0.0,0.0,269,chicken based products
+178,hazard,,0,soybeans and products thereof,3,undeclared constituent,0.999995,0.0,0.0,217,soybeans and products thereof
+178,product,,0,chicken based products,9,chicken meat products,0.92361,9.7e-05,6e-06,206,chicken based products
+179,hazard,,0,sesame seeds and products thereof,3,allergens,1.0,0.0,0.0,308,sesame seeds and products thereof
+179,product,,0,chocolate bars,1,chocolate bars,0.999973,0.999973,-0.0,297,chocolate bars
+180,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,226,plastic fragment
+180,product,,0,biscuits,1,biscuits,0.999999,0.999999,0.0,208,biscuits
+181,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,380,salmonella
+181,product,,0,pistachio nuts,1,pistachio nuts,1.0,1.0,0.0,363,pistachio nuts
+182,hazard,,0,chemical compound (unauthorised),1,chemical compound (unauthorised),0.999949,0.999949,-0.0,275,chemical compound (unauthorised)
+182,product,,0,shrimps,1,shrimps,1.0,1.0,0.0,261,shrimps
+183,hazard,,0,cereals containing gluten and products thereof,4,allergens,0.999982,9e-06,0.0,208,cereals containing gluten and products thereof
+183,product,,0,Fishes not identified,10,structured/textured fish meat products or fish paste,0.998733,0.0,0.0,211,Fishes not identified
+184,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,658,salmonella
+184,product,,0,pistachio nuts,8,bakery products,0.999994,0.0,0.0,642,pistachio nuts
+185,hazard,,0,eggs and products thereof,1,eggs and products thereof,1.0,1.0,0.0,317,eggs and products thereof
+185,product,,0,cakes,8,biscuits,0.891601,0.008472,0.0,302,cakes
+186,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,207,plastic fragment
+186,product,,0,donuts,1,donuts,0.995896,0.995896,-0.0,192,donuts
+187,hazard,,0,brazil nut,1,brazil nut,0.999826,0.999826,-0.0,223,brazil nut
+187,product,,0,basil pesto sauce,1,basil pesto sauce,1.0,1.0,0.0,213,basil pesto sauce
+188,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,377,salmonella
+188,product,,0,tahini,1,tahini,0.993307,0.993307,0.0,370,tahini
+189,hazard,,0,metal fragment,1,metal fragment,1.0,1.0,0.0,204,metal fragment
+189,product,,0,muffins,1,muffins,1.0,1.0,0.0,190,muffins
+190,hazard,,0,eggs and products thereof,1,eggs and products thereof,0.999999,0.999999,0.0,399,eggs and products thereof
+190,product,,0,bread,1,bread,0.99415,0.99415,1e-06,389,bread
+191,hazard,,0,rubber fragments,1,rubber fragments,1.0,1.0,0.0,310,rubber fragments
+191,product,,0,ice cream,3,turnips,0.999998,0.0,-0.0,307,turnips
+192,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,465,listeria monocytogenes
+192,product,,0,waffles,1,waffles,1.0,1.0,0.0,463,waffles
+193,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,226,salmonella
+193,product,,0,onions,1,onions,1.0,1.0,0.0,209,onions
+194,hazard,,0,bacillus spp.,9,pathogenic bacteria,0.999674,0.0,0.0,243,bacillus spp.
+194,product,,0,chilli powder,1,chilli powder,1.0,1.0,0.0,243,chilli powder
+195,hazard,,0,packaging defect,7,bulging packaging,0.963625,0.0,1e-06,240,packaging defect
+195,product,,0,syrup,1,syrup,0.999997,0.999997,0.0,236,syrup
+196,hazard,,0,milk and products thereof,1,milk and products thereof,0.999999,0.999999,0.0,505,milk and products thereof
+196,product,,0,dip-sauce,7,guacamole,0.999563,0.0,0.0,491,dip-sauce
+197,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,468,salmonella
+197,product,,0,granola,2,cereal bars,0.859263,0.140271,0.0,452,granola
+198,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,473,listeria monocytogenes
+198,product,,0,soybean,2,bean sprouts,0.999999,0.0,-0.0,458,bean sprouts
+199,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,486,salmonella
+199,product,,0,dried mushrooms,9,cultivated fungi,0.999996,0.0,-0.0,480,dried mushrooms
+200,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,498,listeria monocytogenes
+200,product,,0,peaches,1,peaches,1.0,1.0,0.0,485,peaches
+201,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,0.995531,0.995531,5e-06,557,listeria monocytogenes
+201,product,,0,cheese,6,cheese - made from raw milk,0.997396,0.0,0.0,550,cheese - made from raw milk
+202,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,492,salmonella
+202,product,,0,fruit salad,2,fruit mix,0.87059,7e-06,0.0,484,fruit mix
+203,hazard,,0,other not classified allergen hazards,2,coconut,1.0,0.0,0.0,506,other not classified allergen hazards
+203,product,,0,cereal bars,3,bars,0.970477,8.5e-05,0.0,489,bars
+204,hazard,,0,cronobacter spp,1,cronobacter spp,1.0,1.0,-0.0,548,cronobacter spp
+204,product,,0,infant formula,1,infant formula,1.0,1.0,0.0,529,infant formula
+205,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,473,listeria monocytogenes
+205,product,,0,bean sprouts,2,mung bean sprouts,1.0,0.0,-0.0,471,mung bean sprouts
+206,hazard,,0,enteroviruses,10,celery and products thereof,0.787704,0.0,1e-05,605,enteroviruses
+206,product,,0,fruit juice smoothie,2,frozen strawberry,1.0,0.0,-0.0,585,frozen strawberry
+207,hazard,,0,milk and products thereof,1,milk and products thereof,0.999993,0.999993,-0.0,473,milk and products thereof
+207,product,,0,corn,2,pop corn,1.0,0.0,0.0,458,corn
+208,hazard,,0,milk and products thereof,2,allergens,0.999682,4.1e-05,0.0,483,milk and products thereof
+208,product,,0,cookies,1,cookies,0.999878,0.999878,0.0,461,cookies
+209,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,0.999996,0.999996,0.0,552,sesame seeds and products thereof
+209,product,,0,bars,2,protein balls,0.999535,1e-06,0.0,539,protein balls
+210,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,0.999688,0.999688,0.0,546,sesame seeds and products thereof
+210,product,,0,dark chocolates,3,chocolate bars,0.999849,2e-06,-0.0,538,chocolate bars
+211,hazard,,0,fish and products thereof,10,e 425 - konjac unauthorised,0.814076,1e-06,1e-06,498,fish and products thereof
+211,product,,0,chilli sauce,5,ground hot pepper,0.937829,0.0,2e-06,471,chilli sauce
+212,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,492,listeria monocytogenes
+212,product,,0,cereal bars,1,cereal bars,0.459809,0.459809,2.1e-05,479,cereal bars
+213,hazard,,0,cereals containing gluten and products thereof,1,cereals containing gluten and products thereof,0.944843,0.944843,0.0,530,cereals containing gluten and products thereof
+213,product,,0,onions,2,dried plums,0.961469,0.038464,8e-06,515,onions
+214,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,1.0,1.0,0.0,497,sesame seeds and products thereof
+214,product,,0,sandwiches,1,sandwiches,0.999999,0.999999,0.0,480,sandwiches
+215,hazard,,0,milk and products thereof,1,milk and products thereof,0.999998,0.999998,0.0,508,milk and products thereof
+215,product,,0,dried lilies,1,dried lilies,0.990858,0.990858,1e-06,504,dried lilies
+216,hazard,,0,pieces of wood,1,pieces of wood,1.0,1.0,0.0,584,pieces of wood
+216,product,,0,chocolate bars,9,various bakery products,0.844476,0.001231,8.1e-05,574,cookies
+217,hazard,,0,milk and products thereof,1,milk and products thereof,0.998512,0.998512,0.0,445,milk and products thereof
+217,product,,0,dietary supplement,1,dietary supplement,1.0,1.0,-0.0,438,dietary supplement
+218,hazard,,0,microbiological contamination,1,microbiological contamination,0.999995,0.999995,0.0,534,microbiological contamination
+218,product,,0,probiotic food supplement,1,probiotic food supplement,0.999469,0.999469,0.0,527,probiotic food supplement
+219,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,530,salmonella
+219,product,,0,fruit salad with cantaloupe,2,cantaloupe (fresh),1.0,0.0,0.0,527,cantaloupe (fresh)
+220,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,462,salmonella
+220,product,,0,onions,9,fresh vegetables,0.993299,0.006693,-0.0,442,onions
+221,hazard,,0,milk and products thereof,1,milk and products thereof,0.99997,0.99997,0.0,448,milk and products thereof
+221,product,,0,soup,5,soups,0.983592,0.016403,0.0,444,soup
+222,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,1.0,1.0,-0.0,503,sesame seeds and products thereof
+222,product,,0,sprinkle mix,6,spice mix,0.985901,0.000618,2e-06,494,sprinkle mix
+223,hazard,,0,milk and products thereof,2,sesame seeds and products thereof,0.999999,0.0,-0.0,501,milk and products thereof
+223,product,,0,salmon,1,salmon,1.0,1.0,0.0,500,salmon
+224,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,447,listeria monocytogenes
+224,product,,0,salads,2,prepacked salad,0.937354,2e-06,1e-06,439,prepacked salad
+225,hazard,,0,milk and products thereof,3,allergens,0.727825,4.2e-05,2e-06,729,milk and products thereof
+225,product,,0,sandwiches,2,croissants,0.922782,0.075747,0.0,710,sandwiches
+226,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,1.0,1.0,0.0,516,sesame seeds and products thereof
+226,product,,0,sandwiches,1,sandwiches,0.999945,0.999945,-0.0,503,sandwiches
+227,hazard,,0,cronobacter spp,1,cronobacter spp,0.999999,0.999999,0.0,552,cronobacter spp
+227,product,,0,infant formula,1,infant formula,1.0,1.0,0.0,535,infant formula
+228,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,473,salmonella
+228,product,,0,fruit salad with cantaloupe,2,cantaloupe (fresh),1.0,0.0,0.0,466,cantaloupe (fresh)
+229,hazard,,0,heavy metals,1,heavy metals,0.999993,0.999993,0.0,490,heavy metals
+229,product,,0,pet feed,2,plastics,0.999925,2e-06,-0.0,470,plastics
+230,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,0.999933,0.999933,0.0,442,listeria monocytogenes
+230,product,,0,salad dressing,6,dressing sauces,0.560083,0.000137,4.3e-05,435,salad dressing
+231,hazard,,0,cereals containing gluten and products thereof,5,allergens,0.999999,0.0,0.0,468,cereals containing gluten and products thereof
+231,product,,0,bagels,1,bagels,0.99987,0.99987,0.0,460,bagels
+232,hazard,,0,eggs and products thereof,8,undeclared constituent,0.986946,0.012818,0.0,442,eggs and products thereof
+232,product,,0,bread,1,bread,1.0,1.0,0.0,433,bread
+233,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.999999,0.999999,-0.0,527,peanuts and products thereof
+233,product,,0,brownies,7,candies,0.997809,0.0,0.0,506,brownies
+234,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,0.99999,0.99999,0.0,582,sesame seeds and products thereof
+234,product,,0,mashed chickpeas (hummus),1,mashed chickpeas (hummus),0.999616,0.999616,0.0,577,mashed chickpeas (hummus)
+235,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,513,listeria monocytogenes
+235,product,,0,guacamole,1,guacamole,0.835475,0.835475,-0.0,513,guacamole
+236,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,510,salmonella
+236,product,,0,flavoured fresh and creamy cheese spread,6,chocolate and hazelnut spread,0.794725,0.004042,1.9e-05,495,spread
+237,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,486,listeria monocytogenes
+237,product,,0,ready to eat - cook meals,2,chicken based products,0.997137,8e-06,0.0,476,ready to eat - cook meals
+238,hazard,,0,heavy metals,1,heavy metals,1.0,1.0,-0.0,499,heavy metals
+238,product,,0,cinnamon,1,cinnamon,1.0,1.0,0.0,487,cinnamon
+239,hazard,,0,milk and products thereof,6,undeclared constituent,0.957573,0.00203,2e-06,594,milk and products thereof
+239,product,,0,chocolate products,9,crackers,0.999695,0.0,0.0,588,crackers
+240,hazard,,0,soybeans and products thereof,4,undeclared constituent,0.636553,0.00014,1e-06,467,soybeans and products thereof
+240,product,,0,bloody mary beverage mix,6,"soups, broths, sauces and condiments",0.990084,0.0,0.0,459,bloody mary beverage mix
+241,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,446,salmonella
+241,product,,0,ice cream,2,bars,0.585534,0.402432,3e-06,428,ice cream
+242,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,0.999987,0.999987,-0.0,466,sesame seeds and products thereof
+242,product,,0,algae,3,seaweed preparations,0.999783,0.0,-0.0,463,algae
+243,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,496,listeria monocytogenes
+243,product,,0,ready to eat - cook meals,3,chicken preparations,0.999998,0.0,-0.0,481,ready to eat - cook meals
+244,hazard,,0,fish and products thereof,7,undeclared constituent,0.999929,1.3e-05,0.0,544,fish and products thereof
+244,product,,0,tuna,2,Fishes not identified,0.999989,1e-06,0.0,511,Fishes not identified
+245,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,553,salmonella
+245,product,,0,pickled cucumber,5,courgettes,0.999996,0.0,0.0,534,pickled cucumber
+246,hazard,,0,peanuts and products thereof,1,peanuts and products thereof,0.999894,0.999894,0.0,472,peanuts and products thereof
+246,product,,0,ice cream,1,ice cream,1.0,1.0,0.0,458,ice cream
+247,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,480,listeria monocytogenes
+247,product,,0,fresh mushrooms,3,golden enoki mushrooms,0.999796,0.0,0.0,466,fresh mushrooms
+248,hazard,,0,sulphur dioxide and sulphites,1,sulphur dioxide and sulphites,0.999993,0.999993,0.0,530,sulphur dioxide and sulphites
+248,product,,0,plums,3,dried plums,1.0,0.0,0.0,524,plums
+249,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,486,salmonella
+249,product,,0,pickled cucumber,4,courgettes,0.440542,0.0,1e-06,472,pickled cucumber
+250,hazard,,0,heavy metals,1,heavy metals,1.0,1.0,0.0,469,heavy metals
+250,product,,0,cinnamon,1,cinnamon,0.999999,0.999999,0.0,463,cinnamon
+251,hazard,,0,walnut,1,walnut,1.0,1.0,0.0,492,walnut
+251,product,,0,brownies,1,brownies,1.0,1.0,0.0,482,brownies
+252,hazard,,0,hazelnut,1,hazelnut,0.999995,0.999995,0.0,503,hazelnut
+252,product,,0,chocolate products,1,chocolate products,0.999598,0.999598,0.0,485,chocolate products
+253,hazard,,0,sesame seeds and products thereof,1,sesame seeds and products thereof,1.0,1.0,0.0,480,sesame seeds and products thereof
+253,product,,0,sauces,7,spices,0.999925,0.0,0.0,467,sauces
+254,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,469,listeria monocytogenes
+254,product,,0,other dairy products,2,cheese,0.999776,0.000217,0.0,460,other dairy products
+255,hazard,,0,almond,4,allergens,0.999994,0.0,0.0,539,almond
+255,product,,0,chocolate bars,9,dark chocolate coated almonds,0.918953,0.000541,0.0,531,chocolate bars
+256,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,672,listeria monocytogenes
+256,product,,0,soft ripened cheese,1,soft ripened cheese,1.0,1.0,-0.0,665,soft ripened cheese
+257,hazard,,0,heavy metals,1,heavy metals,0.999999,0.999999,0.0,546,heavy metals
+257,product,,0,cinnamon,1,cinnamon,1.0,1.0,0.0,523,cinnamon
+258,hazard,,0,cashew,1,cashew,1.0,1.0,0.0,530,cashew
+258,product,,0,desserts,1,desserts,0.996713,0.996713,0.0,507,desserts
+259,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,492,listeria monocytogenes
+259,product,,0,sandwiches,1,sandwiches,1.0,1.0,0.0,469,sandwiches
+260,hazard,,0,eggs and products thereof,3,undeclared constituent,0.999903,0.0,0.0,707,eggs and products thereof
+260,product,,0,sushi,1,sushi,1.0,1.0,0.0,693,sushi
+261,hazard,,0,cereals containing gluten and products thereof,3,allergens,1.0,0.0,-0.0,612,cereals containing gluten and products thereof
+261,product,,0,snack mixture,9,vegetable mix,0.65252,0.25553,0.000246,601,snack mixture
+262,hazard,,0,cereals containing gluten and products thereof,10,incorrect labeling,0.960304,0.0,-0.0,461,cereals containing gluten and products thereof
+262,product,,0,cinnamon rolls,5,donuts,0.999999,0.0,0.0,450,donuts
+263,hazard,,0,plastic fragment,1,plastic fragment,1.0,1.0,0.0,515,plastic fragment
+263,product,,0,sandwiches,1,sandwiches,0.999848,0.999848,0.0,498,sandwiches
+264,hazard,,0,high content of copper,1,high content of copper,1.0,1.0,0.0,450,high content of copper
+264,product,,0,pet feed,2,feed materials,0.999957,4.3e-05,0.0,430,feed materials
+265,hazard,,0,cereals containing gluten and products thereof,4,allergens,0.999847,0.0,0.0,501,cereals containing gluten and products thereof
+265,product,,0,potato salad,1,potato salad,0.998659,0.998659,0.0,495,potato salad
+266,hazard,,0,walnut,1,walnut,0.999238,0.999238,0.0,483,walnut
+266,product,,0,muffins,1,muffins,1.0,1.0,0.0,472,muffins
+267,hazard,,0,soybeans and products thereof,4,allergens,0.984585,0.0,0.0,586,soybeans and products thereof
+267,product,,0,cakes,9,various bakery products,0.577323,0.422378,0.0,563,cakes
+268,hazard,,0,clostridium botulinum,1,clostridium botulinum,1.0,1.0,0.0,476,clostridium botulinum
+268,product,,0,Fishes not identified,8,fish and fish products,0.999795,0.0,0.0,482,Fishes not identified
+269,hazard,,0,crustaceans and products thereof,5,undeclared constituent,0.803169,0.0,0.0,558,crustaceans and products thereof
+269,product,,0,burrito (ready to eat),8,seasoning,0.999117,0.0,1e-06,550,burrito (ready to eat)
+270,hazard,,0,salmonella,1,salmonella,0.999974,0.999974,0.0,435,salmonella
+270,product,,0,dietary supplement,2,pet feed,0.999984,0.0,-0.0,426,pet feed
+271,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,561,listeria monocytogenes
+271,product,,0,cheese,4,various cheeses,0.676899,5e-06,1.5e-05,560,cheese products
+272,hazard,,0,crustaceans and products thereof,1,crustaceans and products thereof,0.999993,0.999993,-0.0,504,crustaceans and products thereof
+272,product,,0,spring rolls,1,spring rolls,1.0,1.0,-0.0,494,spring rolls
+273,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,471,salmonella
+273,product,,0,pet feed,3,beef,0.977199,0.018466,0.0,458,pet feed
+274,hazard,,0,salmonella,2,listeria monocytogenes,0.986746,0.013222,-0.0,483,salmonella
+274,product,,0,pet feed,1,pet feed,0.771629,0.771629,0.0,476,pet feed
+275,hazard,,0,heavy metals,1,heavy metals,0.999999,0.999999,0.0,494,heavy metals
+275,product,,0,masala spice mix,10,protein powder,0.736188,0.0,0.0,493,dietary supplement
+276,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,445,salmonella
+276,product,,0,cheese,1,cheese,1.0,1.0,0.0,432,cheese
+277,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,453,salmonella
+277,product,,0,pet feed,1,pet feed,1.0,1.0,0.0,434,pet feed
+278,hazard,,0,salmonella,2,listeria monocytogenes,0.99029,0.009708,-0.0,477,salmonella
+278,product,,0,pet feed,9,eggs,0.9364,0.041143,1.5e-05,469,pet feed
+279,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,485,salmonella
+279,product,,0,pickled cucumber,2,courgettes,0.995227,0.0,-0.0,468,courgettes
+280,hazard,,0,almond,1,almond,0.99999,0.99999,-0.0,479,almond
+280,product,,0,snack mix,1,snack mix,1.0,1.0,0.0,464,snack mix
+281,hazard,,0,milk and products thereof,1,milk and products thereof,0.999998,0.999998,-0.0,603,milk and products thereof
+281,product,,0,corn,10,prepared dish,0.538661,0.0,2e-06,593,corn
+282,hazard,,0,peanuts and products thereof,3,incorrect labeling,0.88902,0.0,0.0,556,peanuts and products thereof
+282,product,,0,crackers,10,snack crackers,0.98857,0.000157,2e-06,541,crackers
+283,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,461,salmonella
+283,product,,0,fruits and vegetables,3,pickled cucumber,0.990204,2e-06,0.0,445,pickled cucumber
+284,hazard,,0,almond,1,almond,0.999998,0.999998,0.0,365,almond
+284,product,,0,yoghurt,1,yoghurt,0.998,0.998,1e-06,366,yoghurt
+285,hazard,,0,eggs and products thereof,9,undeclared constituent,0.99998,2e-06,0.0,712,eggs and products thereof
+285,product,,0,bread and products therefor,7,various bakery products,0.984318,1e-06,4e-06,705,bread and products therefor
+286,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,695,listeria monocytogenes
+286,product,,0,peaches,1,peaches,1.0,1.0,0.0,681,peaches
+287,hazard,,0,clostridium botulinum,1,clostridium botulinum,1.0,1.0,0.0,474,clostridium botulinum
+287,product,,0,Fishes not identified,2,fish products,0.998822,4.1e-05,0.0,479,Fishes not identified
+288,hazard,,0,listeria monocytogenes,1,listeria monocytogenes,1.0,1.0,0.0,481,listeria monocytogenes
+288,product,,0,shrimps,2,pasta,0.999893,5e-06,0.0,460,pasta
+289,hazard,,0,cashew,5,peanuts and products thereof,0.895772,8e-06,-0.0,475,cashew
+289,product,,0,cereal bars,2,candies,0.999984,0.0,0.0,452,candies
+290,hazard,,0,stones,1,stones,0.944995,0.944995,-0.0,504,stones
+290,product,,0,desserts,1,desserts,0.97324,0.97324,0.0,482,desserts
+291,hazard,,0,milk and products thereof,1,milk and products thereof,0.997374,0.997374,0.0,522,milk and products thereof
+291,product,,0,dark chocolates,1,dark chocolates,0.971958,0.971958,1e-06,514,dark chocolates
+292,hazard,,0,sulphur dioxide and sulphites,1,sulphur dioxide and sulphites,0.999993,0.999993,0.0,483,sulphur dioxide and sulphites
+292,product,,0,plums,2,dietary supplement,0.987089,0.01282,1e-06,461,plums
+293,hazard,,0,hazelnut,8,allergens,0.987176,0.012821,0.0,569,hazelnut
+293,product,,0,bakery products,10,various bakery products,0.85796,1e-06,1e-06,556,bread
+294,hazard,,0,milk and products thereof,1,milk and products thereof,0.979635,0.979635,0.0,496,milk and products thereof
+294,product,,0,pancakes,2,baking mix,0.999999,0.0,-0.0,489,baking mix
+295,hazard,,0,salmonella,1,salmonella,1.0,1.0,0.0,597,salmonella
+295,product,,0,tomatoes,1,tomatoes,1.0,1.0,0.0,579,tomatoes
