@@ -234,3 +234,21 @@ Predikcie: `notebooks/etapa2_e5_nove_colab.ipynb` (Colab, Tesla T4, torch 2.14.1
 - **ST1:** na nových dátach je najlepší baseline E0_svm; rozdiel ostatných systémov −0,019 má interval cez nulu. Rovnako ako na teste sa zlepšenie v ST1 nepotvrdilo.
 - **Reprodukovateľnosť transformera:** modely sa neukladali, behy sa zopakovali s rovnakým nastavením a semienkom na inom stroji (Colab T4, iná verzia torch). Predikcie zopakovaných behov sa s uloženými zhodujú v 98,5 až 99,7 % správ pri hazard-category (E2), 92,6 až 94,5 % pri hazard a 72 až 81 % pri product (E1b); F1 na valid sa líši najviac o 0,046 a najlepšia epocha niekedy vyšla inak. E5 teda hodnotí ten istý postup s nanovo natrénovanými váhami, nie bit po bite tie isté modely. V správe to treba uviesť ako obmedzenie (GPU nie je úplne deterministické).
 - Zostavenie z uložených výstupov transformera (`python src/zostav_systemy.py --nove`) dáva E12kens pre nové dáta bit po bite rovnaké ako na Colabe. Cache LLM má 592 nových záznamov, pôvodné sa nezmenili.
+
+## E6: zjednotenie synonymických tried produktu (úprava z analýzy chýb), 29. 11. 2026
+
+Úprava vychádza z analýzy chýb: najväčšia skupina chýb produktu je G (64 zo 140), často pri duplicitných triedach typu „sauce / sauces“. E6 (`src/e6_synonyma.py`) berie triedy produktu z train s rovnakým kľúčom ako jednu skupinu. Pri výbere z 10 kandidátov E4 sčíta ich pravdepodobnosti a predikuje najčastejšiu triedu skupiny. Pravdepodobnosti sa načítajú z uložených odpovedí LLM a bez zlučovania vychádzajú presne predikcie E4 (overené na valid, teste aj nových dátach).
+
+Výber úrovne zlučovania len na valid:
+
+| Systém (valid) | ST2 | product | Skupín s viac triedami | Zmenených predikcií |
+|---|---|---|---|---|
+| E4 | 0,517 | 0,361 | – | – |
+| E6_syn1: jednotné číslo | 0,518 | 0,362 | 14 | 4 |
+| E6_syn2: + bez všeobecných slov | 0,514 | 0,357 | 30 | 23 |
+| E6_syn3: + bez poradia slov | 0,514 | 0,357 | 35 | 23 |
+
+Zvolená úroveň 1. Jediné vyhodnotenie proti E4 (`results/etapa2/e6/`): test ST2 0,512 (−0,000 [−0,001; +0,001]), nové dáta 0,551 (+0,000 [−0,003; +0,004]).
+
+- **Úprava nepomohla.** Z 64 chýb G pri produkte je len 1 čistá dvojica jednotné a množné číslo („sauce / sauces“) a 7 pri úrovni 2. Väčšina chýb G sú skutočné nad- a podtriedy („chicken“ / „chicken breast“) alebo významové synonymá, ktoré sa podľa názvu triedy rozpoznať nedajú. Dataset ich navyše používa nejednotne, takže zlúčenie na najčastejšiu triedu macro-F1 nezvýši.
+- Zistenie: chyby G nie sú „ľahké“ chyby, ktoré by opravilo zjednotenie názvov tried. Ich zníženie by si vyžadovalo zjednotiť anotáciu datasetu, čo je mimo možností systému.
