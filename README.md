@@ -25,7 +25,7 @@ NLP_food_hazard/
 ├── requirements_etapa2.txt           navyše pre transformer (torch, transformers)
 ├── requirements_e4.txt               navyše pre LLM v E4 (GPU, bitsandbytes)
 ├── dokumentacia_1etapa.docx          správa k 1. etape
-├── dokumentacia_2etapa_kostra.docx   kostra správy k 2. etape (koncept sa dopisuje v zdieľanom dokumente)
+├── dokumentacia_2etapa_kostra.docx   rozpracovaná správa k 2. etape (koncept kapitol 1 až 5 a 8, miesto pre 2.5, 6 a 7)
 ├── priloha_pouzitie_LLM.docx         príloha o použití LLM a AI agentov (1. etapa)
 ├── data/
 │   ├── incidents_train.csv, incidents_valid.csv, incidents_test.csv
