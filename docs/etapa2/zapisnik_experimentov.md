@@ -215,7 +215,7 @@ Anotácia A (osoba 2, bez AI) a B (osoba 3, s predvyplnením pomocou AI a ručno
 
 Pri nových dátach chýbal produkt u A v 5 správach a u oboch v 1 správe. Rozhodnutia sú v `results/etapa2/chyby/rozhodnute.csv` a `data/nove/rozhodnute.csv` so zdôvodnením; návrhy pripravil Claude podľa taxonómie a anotačných pravidiel, osoba 1 ich prešla a potvrdila (pri všetkých položkách vyšiel výsledok rovnaký ako návrh).
 
-- **Kategórie chýb:** najčastejšia nezhoda je K proti G pri duplicitných a synonymických triedach (napr. „sauce / sauces“, kuracie triedy); rozhodnuté ako G. Výsledné rozdelenie (`kategorie.csv`): G 82, P 52, Z 16, K 15, I 12, A 10, R 9, N 4. Iná granularita a prekrývajúce sa triedy tvoria 67 % chýb, nie chyby modelu v pravom zmysle.
+- **Kategórie chýb:** najčastejšie nezhody sú G proti P (33), P proti Z (17) a G proti K (17), najmä pri duplicitných a synonymických triedach produktu (napr. „sauce / sauces“, kuracie triedy); tie sú rozhodnuté ako G. Výsledné rozdelenie (`kategorie.csv`): G 82, P 52, Z 16, K 15, I 12, A 10, R 9, N 4. Iná granularita a prekrývajúce sa triedy tvoria 67 % chýb, nie chyby modelu v pravom zmysle.
 - **Zlatý štandard nových dát:** `data/nove/zlaty_standard.csv`, 295 správ (1 vyradená: produkt sa nedá určiť), 20 správ s triedou, ktorá nie je v train. E5 sa vyhodnotí proti nemu (`src/vyhodnot.py --split nove`), vyradená správa sa z predikcií vynechá automaticky.
 
 ## E5: vyhodnotenie na nových dátach, 29. 11. 2026
