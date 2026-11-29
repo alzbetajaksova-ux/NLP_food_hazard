@@ -21,10 +21,22 @@ from spolocne import (LABELY, SEED, VYSLEDKY, nacitaj_kandidatov, nacitaj_predik
                       nacitaj_zlaty, oficialne_skore, skore)
 
 
-def nacitaj_system(meno, split):
+def nacitaj_system(meno, split, data=None):
     cesta = meno if meno.endswith(".csv") else os.path.join(VYSLEDKY, "predikcie", f"{meno}_{split}.csv")
-    pred = nacitaj_predikcie(cesta)
-    return pred.sort_values("id").reset_index(drop=True)
+    pred = nacitaj_predikcie(cesta).sort_values("id").reset_index(drop=True)
+    if data is not None and "poradie" in data:  # nové dáta: len správy, ktoré sú v zlatom štandarde
+        pred = pred.iloc[data["poradie"].values].reset_index(drop=True)
+    return pred
+
+
+def vyber_kandidatov(kand, data):
+    """Pri nových dátach ponechá kandidátov len pre správy v zlatom štandarde a prečísluje id."""
+    if "poradie" not in data:
+        return kand
+    nove_id = {p: i for i, p in enumerate(data["poradie"])}
+    kand = kand[kand["id"].isin(list(nove_id))].copy()
+    kand["id"] = kand["id"].map(nove_id)
+    return kand
 
 
 def bootstrap_skore(data, pred, B=1000, seed=SEED, ref=None):
@@ -80,11 +92,11 @@ def main():
         sys.exit("Test a nové dáta vyhodnocujeme jediný raz na konci. Ak je to ten beh, pridaj --povolit-test.")
 
     data = nacitaj_zlaty(a.split)
-    ref = nacitaj_system(a.porovnaj, a.split) if a.porovnaj else None
+    ref = nacitaj_system(a.porovnaj, a.split, data) if a.porovnaj else None
 
     riadky = []
     for meno in a.systemy:
-        pred = nacitaj_system(meno, a.split)
+        pred = nacitaj_system(meno, a.split, data)
         assert len(pred) == len(data), f"{meno}: {len(pred)} riadkov, split má {len(data)}"
         riadok = {"systém": meno, **{k: round(v, 4) for k, v in skore(data, pred).items()}}
         if a.bootstrap:
@@ -110,7 +122,7 @@ def main():
     for meno in a.kandidati:
         cesta = meno if meno.endswith(".csv") else os.path.join(VYSLEDKY, "kandidati", f"{meno}_{a.split}.csv")
         print(f"\nRecall@k kandidátov: {meno} ({a.split})")
-        print(recall_at_k(data, nacitaj_kandidatov(cesta)).to_string(index=False))
+        print(recall_at_k(data, vyber_kandidatov(nacitaj_kandidatov(cesta), data)).to_string(index=False))
 
 
 if __name__ == "__main__":

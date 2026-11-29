@@ -38,4 +38,5 @@ Rovnaké štyri ako v úlohe: `hazard-category`, `product-category`, `hazard`, `
 
 ## Zoznam zmien
 
-- (zatiaľ žiadne)
+- 29. 11. 2026 (osoba 1, pri rozhodovaní nezhôd, spresnenie bez zmeny schémy): nedeklarovaný alergén, ktorý je v správe menovaný, má kategóriu allergens aj vtedy, keď je problémom forma označenia („not emphasised“, „not in English“); v train je „not emphasised“ 11× allergens, „not in English“ 4× allergens a 2× fraud. Kategória fraud ostáva pre nesprávne označenie bez menovaného alergénu. Hazard je dôvod stiahnutia, nie prejav (vyduté plechovky pri zvýšenom cíne → heavy metals). Pri produkte sa volí najkonkrétnejšia trieda z train, kategória produktu podľa train. Správa US-gold-star-distribution (sklad s liekmi, kozmetikou aj potravinami, produkt sa nedá určiť) je z E5 vyradená. 14 aktualizácií toho istého hlásenia (napr. UK-FSA-AA-51-2024, 5×) zatiaľ ostáva v dátach.
+- [doplní osoba 3: predvyplnenie štítkov pomocou AI pri anotácii B, dátum a rozsah ľudskej kontroly]

@@ -36,14 +36,18 @@ def nacitaj(split):
 
 
 def nacitaj_zlaty(split):
-    """Dáta so správnymi štítkami na vyhodnotenie. Pri 'nove' zlatý štandard v rovnakom poradí ako vstupy."""
+    """Dáta so správnymi štítkami na vyhodnotenie. Pri 'nove' zlatý štandard v poradí vstupov; správy
+    vyradené pri rozhodovaní nezhôd v ňom chýbajú a stĺpec 'poradie' udáva poradie správy vo vstupoch
+    (= id v predikciách a kandidátoch)."""
     if split not in ZLATY:
         return nacitaj(split)
     zlaty = pd.read_csv(os.path.join(DATA, ZLATY[split] + ".csv"))
-    vstupy = nacitaj(split)
-    assert list(zlaty["id"]) == list(vstupy["id"]), "zlatý štandard musí mať tie isté správy v tom istom poradí"
+    poradie = {v: i for i, v in enumerate(nacitaj(split)["id"])}
+    assert zlaty["id"].isin(list(poradie)).all(), "zlatý štandard obsahuje správu, ktorá nie je vo vstupoch"
+    zlaty["poradie"] = zlaty["id"].map(poradie)
+    assert zlaty["poradie"].is_monotonic_increasing, "zlatý štandard musí byť v poradí vstupov"
     assert not zlaty[LABELY].isna().any().any(), "v zlatom štandarde sú prázdne štítky"
-    return zlaty
+    return zlaty.reset_index(drop=True)
 
 
 TOKEN_REGEX = re.compile(r"\w+|[^\w\s]")

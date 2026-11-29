@@ -200,3 +200,20 @@ Nové dáta (`data/nove/nove_spravy_raw.csv`, 296 správ, zber osoba 3) sú v k�
 - **Transformery:** modely sa po tréningu neukladali, preto sa behy E2 (len hazard-category, ktorý sa z E2 používa v E12kens) a E1b (hazard, product) zopakujú s rovnakým nastavením a semienkami 42 až 44 v `notebooks/etapa2_e5_nove_colab.ipynb`. Log každého behu (`results/etapa2/logy/*_nove.json`) uvádza zhodu predikcií na valid a test s uloženými behmi.
 - **E12kens a E4:** `python src/zostav_systemy.py --nove`, potom E4 so zmrazeným nastavením (Qwen2.5-3B, rovnaká revízia, fúzia 0,3 len pre product).
 - **Vyhodnotenie:** až po anotácii a rozhodnutí nezhôd, proti `data/nove/zlaty_standard.csv`: `python src/vyhodnot.py --split nove --povolit-test E0_svm E0_svmvyber E12kens E4_Qwen253BInstruct_E12kens_f030_prod --porovnaj E0_svm --bootstrap 1000`.
+
+## Zhoda anotátoriek a rozhodnutie nezhôd, 29. 11. 2026
+
+Anotácia A (osoba 2, bez AI) a B (osoba 3, s predvyplnením pomocou AI a ručnou kontrolou). Zhoda: `python src/zhoda.py` (výsledky v `zhoda.csv`), výsledné štítky: `python src/zlaty_standard.py`.
+
+| Čo sa porovnáva | Položky | Zhoda | Cohenova kappa | Nezhody |
+|---|---|---|---|---|
+| Kategórie 200 chýb E12kens | 200 | 58,0 % | 0,482 | 84 |
+| Nové dáta: hazard-category | 296 | 98,6 % | 0,980 | 4 |
+| Nové dáta: product-category | 291 | 90,0 % | 0,888 | 29 |
+| Nové dáta: hazard | 296 | 95,6 % | 0,953 | 13 |
+| Nové dáta: product | 291 | 71,5 % | 0,713 | 83 |
+
+Pri nových dátach chýbal produkt u A v 5 správach a u oboch v 1 správe. Rozhodnutia sú v `results/etapa2/chyby/rozhodnute.csv` a `data/nove/rozhodnute.csv` so zdôvodnením; návrhy pripravil Claude podľa taxonómie a anotačných pravidiel, osoba 1 ich prešla a potvrdila (pri všetkých položkách vyšiel výsledok rovnaký ako návrh).
+
+- **Kategórie chýb:** najčastejšia nezhoda je K proti G pri duplicitných a synonymických triedach (napr. „sauce / sauces“, kuracie triedy); rozhodnuté ako G. Výsledné rozdelenie (`kategorie.csv`): G 82, P 52, Z 16, K 15, I 12, A 10, R 9, N 4. Iná granularita a prekrývajúce sa triedy tvoria 67 % chýb, nie chyby modelu v pravom zmysle.
+- **Zlatý štandard nových dát:** `data/nove/zlaty_standard.csv`, 295 správ (1 vyradená: produkt sa nedá určiť), 20 správ s triedou, ktorá nie je v train. E5 sa vyhodnotí proti nemu (`src/vyhodnot.py --split nove`), vyradená správa sa z predikcií vynechá automaticky.

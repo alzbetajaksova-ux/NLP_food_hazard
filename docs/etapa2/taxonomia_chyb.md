@@ -32,6 +32,7 @@ Skript pre každú položku pridá pomocné stĺpce (počet príkladov pravdivej
 2. Osoba 2 vyplní `anotacia_A.csv`, osoba 3 `anotacia_B.csv` (stĺpce `kategoria` = kód z tabuľky, `poznamka`). Navzájom si súbory neukazujú, kým nie sú obe hotové.
 3. Osoba 1 spustí `python src/zhoda.py`: Cohenova kappa, zhoda po kategóriách, zoznam nezhôd.
 4. Nezhody osoba 1 rozhodne a zapíše do `results/etapa2/chyby/rozhodnute.csv` s krátkym zdôvodnením.
+   *Hotové 29. 11. 2026:* kappa 0,482 (zhoda 58 %, `results/etapa2/chyby/zhoda.csv`), 84 nezhôd rozhodnutých v `rozhodnute.csv`, výsledné kategórie v `kategorie.csv` (`python src/zlaty_standard.py`). Pri rozhodovaní platilo poradie kategórií ako priorita a tieto spresnenia (kategórie sa nemenili): duplicitné a synonymické triedy patria do G (definícia „takmer rovnaká trieda“); K len pri hranici medzi rôznymi triedami podľa konvencie datasetu; A len vtedy, keď zlatý štítok zjavne nesedí s textom; N, keď dôvod stiahnutia leží za hranicou 256 tokenov vstupu modelu. Návrhy rozhodnutí pripravil Claude, rozhodla osoba 1.
 5. Z výsledného rozdelenia sa navrhne cielená úprava (napr. pre kategóriu G alebo K) a jej prínos sa overí novým experimentom na oddelených dátach.
 
 ## Použitie LLM

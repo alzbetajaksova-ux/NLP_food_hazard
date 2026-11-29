@@ -1,0 +1,85 @@
+polozka,stĺpec,A,B,rozhodnutie,volba,zdôvodnenie
+1,kategoria,I,N,I,A,"dôvod (kov) je v krátkom texte (slovo 51 z 59), model ho videl"
+13,kategoria,K,G,G,B,other / other not classified takmer rovnaké
+16,kategoria,I,N,I,A,"dôvod (E. coli) je v krátkom texte (slovo 47 z 56), model ho videl"
+17,kategoria,P,K,K,B,chýbajúci dátum spotreby dataset vedie ako insufficient labelling/documentation
+21,kategoria,N,K,K,B,"sekundárna fermentácia (slovo 89, model ju videl): dataset vedie ako bulging packaging"
+23,kategoria,P,G,G,B,takmer rovnaké triedy (neschválený predaj / prevádzka)
+24,kategoria,N,I,N,A,"dôvod (kov) je až na slove 261, za hranicou 256 tokenov vstupu modelu"
+25,kategoria,P,K,K,B,text uvádza nedostatočné kontroly C. botulinum; dataset také prípady vedie ako poor or insufficient controls
+27,kategoria,K,G,G,B,incorrect labeling a misbranding takmer rovnaké
+29,kategoria,N,I,N,A,"dôvod (tampering) je až na slove 332, za hranicou vstupu modelu"
+33,kategoria,K,G,G,návrh,"takmer rovnaké triedy siričitanov (obe sú hazardy, nejde o hranicu fraud/allergens)"
+34,kategoria,A,K,K,návrh,"hmyz: dataset tu používa other not classified, zlatý štítok nie je zjavne zlý"
+37,kategoria,P,K,K,návrh,chýbajúce nitrity na etikete dataset vedie ako misbranding
+39,kategoria,K,A,K,návrh,"nedeklarovaný sezam: dataset ho tu vedie ako mislabelled, inde ako alergén; zlatý štítok nie je zjavne zlý"
+42,kategoria,P,K,I,návrh,"predaj chladených namiesto mrazených: processing nie je rozumná alternatíva, nejde o konvenciu ani zavádzajúce slovo"
+47,kategoria,K,G,G,návrh,other / other not classified takmer rovnaké
+49,kategoria,K,G,G,návrh,takmer rovnaké triedy označovania
+50,kategoria,A,K,A,návrh,"výroba v neschválenej prevádzke: misdescription zjavne nesedí, predikcia sedí lepšie"
+51,kategoria,K,G,G,návrh,takmer rovnaké triedy other / other not classified biological hazards
+52,kategoria,A,K,A,návrh,"výroba bez inšpekcie: misdescription zjavne nesedí, predikcia sedí lepšie"
+57,kategoria,P,K,K,návrh,zámena balenia so sójou: dataset vedie ako improper packaging; K má prednosť pred P
+58,kategoria,K,G,G,návrh,takmer rovnaké triedy označovania
+59,kategoria,N,G,G,návrh,salmonella je podtrieda microbiological contamination; G má prednosť pred N
+62,kategoria,I,Z,I,návrh,"správne ovocie, zlá forma (sušené vs džús); jablko je produkt, nie zavádzajúce slovo"
+63,kategoria,P,Z,P,návrh,výrobky s arašidmi: candies aj peanuts rozumné; P má prednosť pred Z
+64,kategoria,P,G,G,návrh,snack mix je nadtrieda nut mix
+67,kategoria,I,P,I,návrh,fruit mix nie je rozumná alternatíva pre ovocné maslo
+71,kategoria,K,G,G,návrh,chicken based products je nadtrieda kuracích pŕs
+73,kategoria,K,G,G,návrh,duplicitné triedy sauce/sauces = takmer rovnaká trieda
+75,kategoria,K,G,G,návrh,takmer rovnaké bravčové triedy
+76,kategoria,P,G,G,návrh,chicken preparations je nadtrieda kuracích krídeliek
+78,kategoria,A,P,P,návrh,„lollies“ v mixe: lízanky aj želé cukríky rozumné
+79,kategoria,A,G,G,návrh,saláma je podtrieda bravčového mäsa; zlatý štítok nie je zjavne zlý
+81,kategoria,R,P,P,návrh,sezam aj omega zmes rozumné; P má prednosť pred R
+86,kategoria,Z,P,P,návrh,halva aj sezamová pasta rozumné (zlatý štítok pri #128 dáva halve sesame paste); P má prednosť pred Z
+88,kategoria,A,P,G,návrh,seafood sticks je podtrieda Fishes not identified; zlatý štítok nie je zjavne zlý
+89,kategoria,K,G,G,návrh,duplicitné triedy dietary/food supplement
+91,kategoria,K,P,G,návrh,chicken based products je nadtrieda chicken; G má prednosť pred P
+95,kategoria,K,G,G,návrh,"takmer rovnaká trieda (masala), definícia G"
+101,kategoria,K,G,G,návrh,breakfast cereals je podtrieda cereal
+102,kategoria,I,G,G,návrh,raw milk je podtrieda milk (hoci tu nesprávne konkrétna)
+103,kategoria,P,G,G,návrh,curry je podtrieda hotových jedál
+106,kategoria,A,P,P,návrh,"granola s ovocím: zlatý štítok nie je zjavne zlý, obe rozumné"
+108,kategoria,R,Z,Z,návrh,slovo nut viedlo k walnuts; Z má prednosť pred R
+112,kategoria,A,P,P,návrh,"„Ground Beef Raw Pet Food“: mleté hovädzie aj krmivo rozumné, zlatý štítok nie je zjavne zlý"
+113,kategoria,K,G,G,návrh,synonymické kuracie triedy
+115,kategoria,A,P,P,návrh,"obaľované filé: zlatý štítok nie je zjavne zlý, obe triedy rozumné"
+116,kategoria,K,G,G,návrh,duplicitné triedy pasta/pasta products
+119,kategoria,P,Z,P,návrh,arašidy v čokoláde: candies aj peanuts rozumné; P má prednosť pred Z
+123,kategoria,K,G,G,návrh,chicken based products je nadtrieda kuracích pŕs
+124,kategoria,G,P,P,návrh,"detská cereálna kaša: infant food aj breakfast cereals, nie nad/podtrieda; P má prednosť pred R"
+128,kategoria,I,N,I,návrh,"halva = sezamová pasta, flour nemá oporu v texte; text informáciu nesie"
+131,kategoria,G,R,G,návrh,cereal-based baby food je podtrieda cereálií; G má prednosť pred R
+134,kategoria,K,G,G,návrh,takmer rovnaké mäsové triedy
+136,kategoria,A,G,G,návrh,herring je podtrieda Fishes not identified; zlatý štítok nie je zjavne zlý
+138,kategoria,K,G,G,návrh,kratom je podtrieda doplnku stravy
+139,kategoria,K,G,G,návrh,synonymické kuracie triedy
+140,kategoria,K,G,G,návrh,duplicitné triedy mozzarella/mozzarella cheese
+142,kategoria,R,Z,Z,návrh,model reagoval na „(poultry product)“; Z má prednosť pred R
+145,kategoria,P,Z,P,návrh,artičokový dip: artichoke aj omáčka rozumné; P má prednosť pred Z
+147,kategoria,I,R,R,návrh,sweets má v train 3 príklady a nič vyššie nesedí
+149,kategoria,P,Z,P,návrh,kapustové kimchi: kimchi aj kapusta rozumné; P má prednosť pred Z
+151,kategoria,R,Z,Z,návrh,slovo Bean viedlo k bean sauce; Z má prednosť pred R
+152,kategoria,Z,I,Z,návrh,trieda „organic chilled hummus“ zjavne podľa slova Organic
+155,kategoria,K,G,G,návrh,synonymické kuracie triedy
+158,kategoria,P,G,P,návrh,"čokoládové cukrovinky: candies aj chocolate products, nie nad/podtrieda"
+160,kategoria,I,Z,Z,návrh,slovo nut v Chestnut viedlo k hazelnuts
+161,kategoria,K,G,G,návrh,synonymické hovädzie triedy
+165,kategoria,G,P,G,návrh,all purpose seasoning je podtrieda seasonings
+166,kategoria,I,R,R,návrh,"various food products nie je v train; predikcia nesedí, ale ani zlatý štítok nie je zjavne horší než predikcia"
+168,kategoria,I,Z,Z,návrh,Cornbread Dressing (plnka) prečítané ako šalátový dresing
+169,kategoria,G,N,G,návrh,"dates je podtrieda fruits and vegetables (vzorky datlí, kapusty, húb); G má prednosť pred N"
+170,kategoria,A,P,A,návrh,"text: tabuľky čokolády s mandľami, nie mandle obalené čokoládou"
+171,kategoria,K,G,G,návrh,chicken based products je nadtrieda chicken
+172,kategoria,A,P,P,návrh,syrové tyčinky: snack aj syr rozumné
+173,kategoria,P,Z,P,návrh,Sweet Rice Pancake: rice cakes aj pancakes rozumné; P má prednosť pred Z
+175,kategoria,K,G,G,návrh,synonymické kuracie triedy
+176,kategoria,I,Z,I,návrh,"správny druh (koláč), zlý podtyp; pie je produkt, nie zavádzajúce slovo"
+184,kategoria,A,P,P,návrh,správa obsahuje hovädzie aj bravčové mleté mäso
+185,kategoria,P,G,P,návrh,"ochutený aj sýtený nápoj rozumné, nejde o nad/podtriedu"
+187,kategoria,K,G,G,návrh,synonymické kuracie triedy
+191,kategoria,K,G,G,návrh,synonymické kuracie triedy
+195,kategoria,R,G,G,návrh,Fishes not identified je nadtrieda; G má prednosť pred R
+199,kategoria,I,Z,I,návrh,"správne ovocie, zlá forma (sušené vs džús), rovnako ako #62"

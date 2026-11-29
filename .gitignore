@@ -15,3 +15,7 @@ results/etapa2/*/E3_*
 # 2. etapa, E4: zip s výsledkami z datalabu (obsah je rozbalený v results/etapa2/)
 /vysledky_e4*.zip
 /vysledky_e5.zip
+
+# 2. etapa: pracovný zoznam nezhôd zo src/zhoda.py (rozhodnutia sú v rozhodnute.csv)
+results/etapa2/chyby/nezhody.csv
+data/nove/nezhody.csv
