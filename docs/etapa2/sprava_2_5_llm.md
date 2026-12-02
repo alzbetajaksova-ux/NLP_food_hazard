@@ -1,6 +1,6 @@
 # Koncept časti 2.5 do správy (výber z kandidátov pomocou LLM)
 
-> Koncept textu napísal AI agent zo zápisníka experimentov a z výstupov behov (20. 11. 2026). Pred vložením do `dokumentacia_2etapa_kostra.docx` ho treba skontrolovať a prepísať vlastnými slovami. Čísla sú na **valid**; výsledok na teste sa doplní po jedinom záverečnom behu. Miesta `[overiť]` a `[doplniť]` treba dokončiť.
+> Koncept textu napísal AI agent zo zápisníka experimentov a z výstupov behov (20. 11. 2026). Pred vložením do `dokumentacia_2etapa.docx` ho treba skontrolovať a prepísať vlastnými slovami. Čísla sú na **valid**; výsledok na teste sa doplní po jedinom záverečnom behu. Miesta `[overiť]` a `[doplniť]` treba dokončiť.
 
 ---
 
