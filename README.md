@@ -22,11 +22,10 @@ Podrobná tabuľka vrátane modelov len na titulku je v `results/summary.csv`.
 NLP_food_hazard/
 ├── README.md
 ├── requirements.txt                  závislosti 1. etapy (a CPU časti 2. etapy)
-├── requirements_etapa2.txt           navyše pre transformer (torch, transformers)
-├── requirements_e4.txt               navyše pre LLM v E4 (GPU, bitsandbytes)
+├── requirements_e4.txt               navyše pre časti s GPU: transformer a LLM v E4 (torch, transformers, bitsandbytes)
 ├── dokumentacia_1etapa.docx          správa k 1. etape
 ├── dokumentacia_2etapa_kostra.docx   rozpracovaná správa k 2. etape (koncept kapitol 1 až 5 a 8, miesto pre 2.5, 6 a 7)
-├── priloha_pouzitie_LLM.docx         príloha o použití LLM a AI agentov (1. etapa)
+├── priloha_pouzitie_LLM_etapa2.docx  príloha o použití LLM a AI agentov
 ├── data/
 │   ├── incidents_train.csv, incidents_valid.csv, incidents_test.csv
 │   ├── nove/                         2. etapa: vlastný dataset novších správ (zber, anotácie, zlatý štandard)
@@ -187,7 +186,7 @@ python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split test 
 
 ### Spustenie s GPU
 
-- **Transformer:** `notebooks/etapa2_transformer_colab.ipynb` na Google Colab (T4), návod v `docs/etapa2/navod_gpu.md`; lokálne `pip install -r requirements_etapa2.txt` a `python src/e12_transformer.py --help`.
+- **Transformer:** `notebooks/etapa2_transformer_colab.ipynb` na Google Colab (T4), návod v `docs/etapa2/navod_gpu.md`; lokálne `pip install -r requirements_e4.txt` a `python src/e12_transformer.py --help`.
 - **E4 (LLM):** notebooky `notebooks/etapa2_e4*_datalab.ipynb` na školskom datalabe (Quadro RTX 4000), `pip install -r requirements_e4.txt`; model `Qwen/Qwen2.5-3B-Instruct`, revízia `aa8e72537993ba99e69dfaafa59ed015b17504d1`.
 - **E5 (nové dáta):** `notebooks/etapa2_e5_nove_colab.ipynb` na Colabe zopakuje behy transformera so `--splity nove` (modely sa neukladali; log uvádza zhodu s uloženými behmi), zostaví E12kens a spustí E4.
 

@@ -1,5 +1,6 @@
-# E4 (LLM na lokálnej GPU, datalab): navyše k pandas, numpy a scikit-learn, ktoré na datalabe už sú
-# (datalab 19. 11. 2026: Python 3.12.10, pandas 2.2.3, numpy 2.1.3, scikit-learn 1.6.1)
+# Časti s GPU (transformer E1, E2, E1b a LLM v E4): navyše k requirements.txt
+# Na Colabe stačí doinštalovať transformers (torch tam už je).
+# Overené na datalabe 19. 11. 2026 (Python 3.12.10, pandas 2.2.3, numpy 2.1.3, scikit-learn 1.6.1)
 torch==2.15.0
 transformers==5.23.0
 # len pre 7B v 4 bitoch (e4_llm.py --4bit)
