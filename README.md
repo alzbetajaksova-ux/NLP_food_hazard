@@ -132,9 +132,11 @@ docs/etapa2/
 ├── taxonomia_chyb.md                 kategórie chýb a postup anotácie (zapísané pred anotáciou)
 ├── anotacne_pravidla_novych_dat.md   pravidlá anotácie nových dát a zoznam zmien
 ├── datasheet_sablona.md              šablóna datasheetu pre vlastný dataset
+├── datasheet_nove_data.md            datasheet nových dát (zdroje, zber, anotácia, zhoda, licencia)
 └── protokol_reprodukovatelnosti.md   protokol nezávislej reprodukovateľnosti
 data/nove/
 ├── nove_spravy_raw.csv               zozbierané správy (vstup pre systémy)
+├── na_anotaciu.csv                   prázdny súbor na anotáciu (rovnaké správy bez štítkov)
 ├── anotacia_A.csv, anotacia_B.csv    dve nezávislé anotácie
 ├── zhoda.csv, rozhodnute.csv         kappa po štítkoch a rozhodnutia nezhôd so zdôvodnením
 └── zlaty_standard.csv                výsledné štítky (295 správ, 1 vyradená)
@@ -197,5 +199,5 @@ python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split test 
 
 ### Licencie nových dát a modelov
 
-- Nové správy pochádzajú z FSA (UK, Open Government Licence v3), FDA (US, public domain) a Government of Canada (Open Government Licence – Canada); podrobnosti v datasheete. *[doplní osoba 3]*
+- Nové správy pochádzajú z FSA (UK, Open Government Licence v3), FDA (US, public domain) a Government of Canada (Open Government Licence – Canada); podmienky sme overili pred zberom (23. 11. 2026). Zozbierané sú skriptom `src/zber_novych_dat.py` (seed 42, správy z 1. 1. 2023 až 31. 12. 2025). Anotovaný dataset (`data/nove/`) zverejňujeme pod licenciou CC BY-NC-SA 4.0 ako dataset úlohy, s uvedením zdrojov; podrobnosti v `docs/etapa2/datasheet_nove_data.md`.
 - Qwen2.5-3B-Instruct je pod licenciou Qwen Research License (len nekomerčné a výskumné použitie); váhy modelu v repozitári nie sú, uložené sú len jeho odpovede.
