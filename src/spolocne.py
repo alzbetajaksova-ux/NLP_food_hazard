@@ -3,10 +3,19 @@ a formáty predikcií a kandidátov. Všetky skripty a notebooky 2. etapy ich im
 aby každý počítal a ukladal výsledky rovnako."""
 import os
 import re
+import sys
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score
+
+# Výpisy obsahujú znaky mimo cp1250 (−, →). Na Windows pri presmerovanom výstupe (súbor, pipe)
+# by print skončil chybou UnicodeEncodeError, preto výstup vždy kódujeme v UTF-8.
+for _prud in (sys.stdout, sys.stderr):
+    try:
+        _prud.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError, OSError):  # napr. výstup v Jupyteri, kde to netreba
+        pass
 
 SEED = 42
 LABELY = ["hazard-category", "product-category", "hazard", "product"]

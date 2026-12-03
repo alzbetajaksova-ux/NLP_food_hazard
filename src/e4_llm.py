@@ -462,8 +462,11 @@ def main():
            **({"prostredie": {**vyberac.info, "max_pamat_GPU_GB":
                               round(vyberac.torch.cuda.max_memory_allocated() / 1024**3, 2)}} if vyberac else {}),
            "skore": {k: round(v, 4) for k, v in s_llm.items()}}
+    # Beh len z cache (bez jediného volania modelu) zapíše log s príponou _cache, aby neprepísal
+    # pôvodný log z GPU (prostredie, pamäť, čas behu), na ktorý sa odvoláva správa.
+    pripona = "" if sum(s["volania"] for s in statistika.values()) else "_cache"
     os.makedirs(os.path.join(VYSLEDKY, "logy"), exist_ok=True)
-    with open(os.path.join(VYSLEDKY, "logy", f"{system}_{a.split}.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(VYSLEDKY, "logy", f"{system}_{a.split}{pripona}.json"), "w", encoding="utf-8") as f:
         json.dump(log, f, ensure_ascii=False, indent=2)
     print("\nuložené:", os.path.relpath(cesta, KOREN),
           f"| ďalej: python src/vyhodnot.py --split {a.split} {system} --porovnaj {a.kandidati} --bootstrap 1000")

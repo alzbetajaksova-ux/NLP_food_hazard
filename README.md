@@ -164,18 +164,20 @@ Všetky výsledky sa dajú prepočítať z uložených výstupov transformera a 
 
 ```bash
 pip install -r requirements.txt
-python src/zostav_systemy.py                    # CPU systémy pre valid a test, asi 1 minúta
-python src/zostav_systemy.py --nove             # to isté pre nové dáta
+python src/zostav_systemy.py                    # CPU systémy pre valid a test, asi 2 minúty
+python src/zostav_systemy.py --nove             # to isté pre nové dáta, asi 2 minúty
 python src/vyhodnot.py --split valid E0_svm E0_svmvyber E2kens E12kens E4_Qwen253BInstruct_E12kens_f030_prod \
-    --porovnaj E0_svm --bootstrap 1000
+    E6_syn1 --porovnaj E0_svm --bootstrap 1000
 python src/vyhodnot.py --split test --povolit-test E0_svm E0_svmvyber E2kens E12kens \
-    E4_Qwen253BInstruct_E12kens_f030_prod --porovnaj E0_svm --bootstrap 1000
+    E4_Qwen253BInstruct_E12kens_f030_prod E6_syn1 --porovnaj E0_svm --bootstrap 1000
 python src/vyhodnot.py --split nove --povolit-test E0_svm E0_svmvyber E2kens E12kens \
-    E4_Qwen253BInstruct_E12kens_f030_prod --porovnaj E0_svm --bootstrap 1000
+    E4_Qwen253BInstruct_E12kens_f030_prod E6_syn1 --porovnaj E0_svm --bootstrap 1000
 python src/zhoda.py                             # kappa pre kategórie chýb
 python src/zlaty_standard.py                    # výsledné kategórie chýb a zlatý štandard nových dát
 python src/e6_synonyma.py --vyber               # E6: výber úrovne na valid
 ```
+
+Príkazy `vyhodnot.py` s `--bootstrap 1000` bežia dlhšie, lebo pre každý systém počítajú 1 000 bootstrap výberov: valid asi 2,5 minúty, test 3 minúty, nové dáta 2 minúty (namerané na notebooku s Windows 11 a Pythonom 3.13). Celý postup trvá asi 15 minút. Bez `--bootstrap` vypíšu skóre za pár sekúnd; skóre sú rovnaké, chýbajú len intervaly.
 
 E4 sa zopakuje z cache bez GPU (všetky odpovede sú uložené), napr. pre test:
 
@@ -183,6 +185,8 @@ E4 sa zopakuje z cache bez GPU (všetky odpovede sú uložené), napr. pre test:
 python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split test --kandidati E12kens --k 10 \
     --max-znakov 1500 --prompt v1 --fuzia 0.3 --stitky-llm product --povolit-test
 ```
+
+Beh prepíše predikcie a detail E4 rovnakým obsahom (`git status` neukáže zmenu). Log zapíše do `results/etapa2/logy/<systém>_<split>_cache.json`, takže pôvodný log z GPU (prostredie, pamäť, čas behu) ostane nezmenený.
 
 ### Spustenie s GPU
 
