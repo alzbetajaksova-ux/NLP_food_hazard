@@ -70,7 +70,7 @@ Po krokoch 2. etapy `git status` nehlásil žiadnu zmenu, hoci skripty prepísal
 
 **Výsledok:** všetky výsledky bez GPU sú reprodukované presne, v CPU časti nebola blokujúca prekážka. E4 na GPU (datalab) by podľa reprodukujúcej osoby človek mimo tímu z dokumentácie prakticky nezopakoval; cache odpovedí ho však robí overiteľným bez GPU.
 
-**Úpravy dokumentácie po teste:** na základe zistení sme prepísali časť „Spustenie bez GPU“ v `README.md`. Kód sa nemenil a vopred stanovené tolerancie vyššie ostali bez zmeny.
+**Úpravy dokumentácie po teste:** na základe zistení sme prepísali časť „Spustenie bez GPU“ v `README.md` (commit `b782599`). Kód sa nemenil a vopred stanovené tolerancie vyššie ostali bez zmeny.
 
 - Postup je rozdelený na 4 kroky v poradí spúšťania: CPU systémy, E4 z cache, E6 a až potom zlatý štandard a `vyhodnot.py`. Skóre E4 a E6 sa tak počítajú z práve vytvorených predikcií, nie zo súborov v gite. `zhoda.py` a `zlaty_standard.py` sú pred `vyhodnot.py`, lebo hodnotenie nových dát číta zlatý štandard.
 - E4 z cache má úplné príkazy pre valid aj test (predtým len „napr. pre test“). README uvádza, že netreba GPU, `transformers` ani model a že výstup má ukázať `volania: 0` a `nezhoda: 0`. Návrh príkazu `vyhodnot.py` vo výstupe `e4_llm.py` netreba spúšťať.
