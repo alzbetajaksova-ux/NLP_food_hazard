@@ -6,7 +6,7 @@ Poradie krokov (všetko na CPU, spolu asi 2 minúty):
   3. E0_svmvyber pre každý štítok lepší z E0_svm a E0_svmtit podľa valid
   4. E2ens, E1bens ensemble troch semienok transformera (vyžaduje uložené behy E2 a E1b z Colabu)
   5. E2kens      hazard-category z E2ens, ostatné z E0_svmvyber
-  6. E12kens     E2kens + hazard a product z E1bens (zatiaľ najlepší systém)
+  6. E12kens     E2kens + hazard a product z E1bens (najlepší systém bez LLM; nad ním stavia E4)
 S prepínačom --ablacie navyše E3 (hierarchia a produkt z titulku) nad E0_svm a nad E12kens.
 
 V gite sú len výstupy transformera (nedajú sa rýchlo zopakovať) a výsledné systémy E0_svm, E0_svmvyber,

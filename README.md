@@ -145,7 +145,6 @@ docs/etapa2/
 └── protokol_reprodukovatelnosti.md   protokol nezávislej reprodukovateľnosti
 data/nove/
 ├── nove_spravy_raw.csv               zozbierané správy (vstup pre systémy)
-├── na_anotaciu.csv                   prázdny súbor na anotáciu (rovnaké správy bez štítkov)
 ├── anotacia_A.csv, anotacia_B.csv    dve nezávislé anotácie
 ├── zhoda.csv, rozhodnute.csv         kappa po štítkoch a rozhodnutia nezhôd so zdôvodnením
 └── zlaty_standard.csv                výsledné štítky (295 správ, 1 vyradená)

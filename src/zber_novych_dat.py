@@ -8,7 +8,7 @@ Zdroje:
 Výstup: CSV so stĺpcami podľa anotačných pravidiel: id, zdroj_url, datum, krajina, title, text
 
 Spustenie (len štandardná knižnica Pythonu 3.8+):
-  python zber_novych_dat.py --od 2023-01-01 --na-zdroj 100 --vystup data/nove/nove_spravy_raw.csv
+  python src/zber_novych_dat.py --od 2023-01-01 --na-zdroj 100 --vystup data/nove/nove_spravy_raw.csv
 
 Voliteľne vyradí správy, ktorých titulok je aj v pôvodnom train (--train data/incidents_train.csv).
 """
