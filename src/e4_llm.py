@@ -334,6 +334,12 @@ def main():
         zlate = None
         print("zlatý štandard zatiaľ nie je, ukladajú sa len predikcie (vyhodnotenie neskôr vyhodnot.py)")
     zaklad = nacitaj_predikcie(a.kandidati, a.split).sort_values("id").reset_index(drop=True)
+    # Nové dáta: zlatý štandard nemusí mať všetky správy (vyradené pri rozhodovaní nezhôd); 'poradie'
+    # je poradie správy vo vstupoch (= id). Správna odpoveď sa preto hľadá podľa poradia, nie podľa riadku.
+    poradie_zlatych = None
+    if zlate is not None:
+        poradie_zlatych = zlate["poradie"].to_numpy() if "poradie" in zlate else range(len(zlate))
+        spravne = {lab: dict(zip(poradie_zlatych, zlate[lab])) for lab in STITKY}
     kand = nacitaj_kandidatov(a.kandidati, a.split).sort_values(["stitok", "id", "poradie"])
     zoznamy = {lab: {i: g["trieda"].tolist()[:a.k] for i, g in kand[kand["stitok"] == lab].groupby("id")}
                for lab in STITKY}
@@ -400,7 +406,7 @@ def main():
             if vyber != kandidati[0]:
                 statistika[lab]["zmenene"] += 1
             pred.loc[i, lab] = vyber
-            spravna = zlate[lab][i] if zlate is not None else None
+            spravna = spravne[lab].get(i) if zlate is not None else None
             detail.append({
                 "id": i, "stitok": lab, "spravna": spravna,
                 "poradie_spravnej": kandidati.index(spravna) + 1 if spravna in kandidati else 0,
@@ -422,7 +428,7 @@ def main():
     det = pd.DataFrame(detail)
     print("\nzmeny oproti kandidátovi č. 1 (počet správ):")
     for lab in STITKY if zlate is not None else []:
-        d = det[det["stitok"] == lab]
+        d = det[(det["stitok"] == lab) & det["spravna"].notna()]
         zmena = d["vysledok"] != d["kandidat_1"]
         dobre_na_zle = (zmena & (d["kandidat_1"] == d["spravna"])).sum()
         zle_na_dobre = (zmena & (d["vysledok"] == d["spravna"])).sum()
@@ -431,11 +437,13 @@ def main():
               f"presnosť: základ {(d['kandidat_1'] == d['spravna']).mean():.1%}, "
               f"E4 {(d['vysledok'] == d['spravna']).mean():.1%}")
 
-    vyrez = slice(0, n)
     s_llm = {}
     if zlate is not None:
-        s_zak = skore(zlate.iloc[vyrez], zaklad.iloc[vyrez])
-        s_llm = skore(zlate.iloc[vyrez], pred.iloc[vyrez])
+        riadky = [k for k, p in enumerate(poradie_zlatych) if p < n]
+        z = zlate.iloc[riadky].reset_index(drop=True)
+        pozicie = [poradie_zlatych[k] for k in riadky]
+        s_zak = skore(z, zaklad.iloc[pozicie].reset_index(drop=True))
+        s_llm = skore(z, pred.iloc[pozicie].reset_index(drop=True))
         if a.limit:
             print(f"\nskúška na prvých {n} správach (malá vzorka, len orientačne):")
         print(pd.DataFrame([{"systém": a.kandidati, **s_zak}, {"systém": "E4", **s_llm}]).round(4)

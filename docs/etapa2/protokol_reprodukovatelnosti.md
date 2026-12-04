@@ -78,6 +78,8 @@ Po krokoch 2. etapy `git status` nehlásil žiadnu zmenu, hoci skripty prepísal
 - E6 má príkazy `python src/e6_synonyma.py --uroven 1 --split valid|test|nove` a vysvetlenie, že `E6_syn1` = úroveň 1 a `--vyber` nič neukladá. Riadok E6 v tabuľke tolerancií (`--vyber` + `vyhodnot.py`) teda predikcie pre test a nové dáta nevytvorí; správny postup je v README.
 - Doplnené: prostredie z 1. etapy stačí, na Windows `py -3.13 -m venv venv`, `zostav_systemy.py --nove` prepočíta aj valid a test, časy `vyhodnot.py` podľa merania testera a odkaz na tento protokol pre hodnoty na 4 desatinné miesta.
 
+**Oprava kódu po teste (4. 12. 2026):** `src/e4_llm.py` na nových dátach už nekončí chybou `KeyError: 295`. Správnu odpoveď zo zlatého štandardu hľadá podľa poradia správy a skóre počíta len na 295 správach v zlatom štandarde. Predikcie E4 sa nezmenili (ST1 / ST2 na nových dátach 0,6686 / 0,5504, na teste 0,7515 / 0,5121, `volania: 0`); detail E4 na nových dátach má teraz vyplnené správne odpovede. README uvádza príkaz aj pre nové dáta.
+
 Neriešené ostali zistenia, ktoré sa netýkajú postupu bez GPU: postup pre E4 na GPU mimo školského datalabu, otváranie Colabu z vetvy namiesto commitu, nejasnosti v `docs/etapa2/navod_gpu.md` (bunka 3), vysvetlenie názvov systémov a poznámka o zmenených obrázkoch PNG po notebookoch 1. etapy.
 
 ## Predbežná kontrola tímom

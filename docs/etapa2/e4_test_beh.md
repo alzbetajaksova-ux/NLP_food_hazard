@@ -70,4 +70,4 @@ python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split test 
 ## 4. Do správy
 
 - kapitola 4: riadok E4 do tabuľky na teste (z `results/etapa2/vyhodnotenie_test.csv`), rozdiel oproti E0 aj E12kens;
-- časť 2.5 (`docs/etapa2/sprava_2_5_llm.md`): jedna veta s výsledkom na teste; ak sa výsledok líši od valid, napísať to tak, ako je, bez úprav nastavenia.
+- časť 2.5 správy (`dokumentacia_2etapa.docx`): jedna veta s výsledkom na teste; ak sa výsledok líši od valid, napísať to tak, ako je, bez úprav nastavenia.

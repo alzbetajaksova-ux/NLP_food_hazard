@@ -2,6 +2,18 @@
 
 Tím: Alexandra Domonkošová, Kristína Gvozdiaková, Alžbeta Jakšová
 
+**Výsledný systém (2. etapa):** pre každý štítok model, ktorý je preň najlepší na validačných dátach (SVM so znakovými n-gramami titulku alebo doladený RoBERTa, ensemble 3 semienok), a pri produkte výber z 10 kandidátov pomocou LLM Qwen2.5-3B-Instruct (`E4_Qwen253BInstruct_E12kens_f030_prod`).
+
+| Systém | Test ST1 | Test ST2 | Nové dáta 2023–2025, ST2 |
+| --- | --- | --- | --- |
+| Baseline TF-IDF + SVM (1. etapa) | 0,723 | 0,410 | 0,383 |
+| Výsledný systém E4 | 0,752 | **0,512** | **0,550** |
+| Rozdiel [95 % CI] | +0,029 [−0,002; +0,069] | **+0,102 [+0,083; +0,136]** | **+0,168 [+0,122; +0,215]** |
+
+Zlepšenie jemných štítkov (ST2) je preukázané na teste aj na vlastných nových dátach; pri kategóriách (ST1) preukázané nie je. Správa: `dokumentacia_2etapa.docx`, podrobnosti v časti [2. etapa](#2-etapa). Výsledky bez GPU nezávisle reprodukovala osoba mimo tímu (`docs/etapa2/protokol_reprodukovatelnosti.md`).
+
+## 1. etapa: baseline
+
 Baseline TF-IDF + logistická regresia a lineárny SVM pre obe podúlohy:
 - **ST1:** `hazard-category` (10 tried) a `product-category` (22 tried)
 - **ST2:** `hazard` (128 tried) a `product` (1 022 tried v train)
@@ -127,10 +139,8 @@ docs/etapa2/
 ├── zapisnik_experimentov.md          experimenty, výsledky a rozhodnutia
 ├── navod_gpu.md                      Google Colab a Kaggle pre transformer
 ├── e4_test_beh.md                    postup jediného behu E4 na teste
-├── sprava_2_5_llm.md                 koncept časti 2.5 správy (LLM)
 ├── taxonomia_chyb.md                 kategórie chýb a postup anotácie (zapísané pred anotáciou)
 ├── anotacne_pravidla_novych_dat.md   pravidlá anotácie nových dát a zoznam zmien
-├── datasheet_sablona.md              šablóna datasheetu pre vlastný dataset
 ├── datasheet_nove_data.md            datasheet nových dát (zdroje, zber, anotácia, zhoda, licencia)
 └── protokol_reprodukovatelnosti.md   protokol nezávislej reprodukovateľnosti
 data/nove/
@@ -172,18 +182,20 @@ python src/zostav_systemy.py                    # valid a test, asi 2 minúty
 python src/zostav_systemy.py --nove             # nové dáta (prepočíta aj valid a test), asi 2 minúty
 ```
 
-**2. E4 (LLM) z cache na valid a teste**
+**2. E4 (LLM) z cache na valid, teste a nových dátach**
 
 ```bash
 python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split valid --kandidati E12kens --k 10 \
     --max-znakov 1500 --prompt v1 --fuzia 0.3 --stitky-llm product
 python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split test --kandidati E12kens --k 10 \
     --max-znakov 1500 --prompt v1 --fuzia 0.3 --stitky-llm product --povolit-test
+python src/e4_llm.py --backend hf --model Qwen/Qwen2.5-3B-Instruct --split nove --kandidati E12kens --k 10 \
+    --max-znakov 1500 --prompt v1 --fuzia 0.3 --stitky-llm product --povolit-test
 ```
 
 Všetky odpovede LLM sú uložené v `results/etapa2/llm_cache/`, takže GPU, `transformers` ani model netreba: pri úplnej cache sa model nenačíta a výstup ukáže `volania: 0` a `nezhoda: 0`. Beh prepíše predikcie a detail E4 rovnakým obsahom (`git status` neukáže zmenu). Log zapíše do `results/etapa2/logy/<systém>_<split>_cache.json`, takže pôvodný log z GPU (prostredie, pamäť, čas behu) ostane nezmenený. Návrh príkazu `vyhodnot.py`, ktorý `e4_llm.py` vypíše na konci, netreba spúšťať; vyhodnotenie je v kroku 4.
 
-Na nových dátach sa `e4_llm.py` nespúšťa: do detailu E4 zapisuje správnu odpoveď zo zlatého štandardu podľa poradia správy, zlatý štandard má však o jednu správu menej (295 z 296, jedna je vyradená), takže skript skončí chybou `KeyError: 295`. Predikcie E4 na nových dátach overí krok 3: `e6_synonyma.py --split nove` ich zrekonštruuje z uložených odpovedí LLM a vypíše „rekonštrukcia E4 z uložených odpovedí sedí“.
+Na nových dátach zlatý štandard neobsahuje jednu vyradenú správu (295 z 296); skript predikuje všetkých 296 správ a skóre počíta len na 295 v zlatom štandarde. (Do 4. 12. 2026 tu skript končil chybou `KeyError: 295`; opravené po teste reprodukovateľnosti, pozri protokol.)
 
 **3. E6 (zlučovanie synoným produktov)**
 
