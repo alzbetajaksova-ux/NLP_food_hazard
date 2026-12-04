@@ -1,0 +1,2 @@
+systém,ST1,ST2,hazard-category,product-category,hazard,product,ST1 95 % CI,ST1 − E12kens,ST1 lepší v,ST2 95 % CI,ST2 − E12kens,ST2 lepší v
+E4_Qwen253BInstruct_E12kens_f030_prod,0.6686,0.5504,0.7801,0.5615,0.6984,0.3907,[0.616; 0.789],-0.000 [+0.000; +0.000],0%,[0.525; 0.617],+0.038 [+0.025; +0.054],100%

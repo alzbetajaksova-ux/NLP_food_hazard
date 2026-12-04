@@ -1,0 +1,140 @@
+id,stĺpec,A,B,rozhodnutie,volba,zdôvodnenie
+UK-FSA-PRIN-47-2024,hazard,other not classified hazards for foreign bodies,animal matter,other not classified hazards for foreign bodies,návrh,animal matter nie je v train; trieda z train sedí
+UK-FSA-PRIN-35-2023,product,chocolates,assortment of filled chocolates,assortment of filled chocolates,návrh,Choose Your Poison je výber plnených čokolád; konkrétnejšia trieda z train
+UK-FSA-PRIN-33-2025,product-category,prepared dishes and snacks,"meat, egg and dairy products",prepared dishes and snacks,návrh,"scotch egg je hotové jedlo (vajce v mäse, obaľované), nie surový mäsový/vaječný produkt"
+UK-FSA-PRIN-28-2025,product,pastry,pie,pastry,návrh,"rôzne koláče Pieminister (slané); pie nie je v train, pastry áno"
+UK-FSA-AA-35-2023,product,onion rings,snacks (various),snacks (various),návrh,titulok: Free From Snacks; trieda z train
+UK-FSA-AA-51-2024-update-18,product-category,herbs and spices,"soups, broths, sauces and condiments",herbs and spices,návrh,text: „spice products that contain mustard“ → koreniny
+UK-FSA-AA-51-2024-update-18,product,spices,mustard,spices,návrh,text: „spice products that contain mustard“; trieda z train
+UK-FSA-AA-18-2023,product-category,cereals and bakery products,prepared dishes and snacks,prepared dishes and snacks,návrh,kategória pastry tartlets v train
+UK-FSA-AA-18-2023,product,cakes,pastry tartlets,pastry tartlets,návrh,Bakewell tart je koláčik z cesta; konkrétnejšia trieda z train než cakes
+UK-FSA-AA-42-2024-update-2,product-category,,"soups, broths, sauces and condiments","soups, broths, sauces and condiments",návrh,kategória produktu mustard v train
+UK-FSA-AA-42-2024-update-2,product,,mustard,mustard,návrh,"titulok: products containing mustard powder; produkty sú rôzne, spoločný je horčičný prášok; trieda z train"
+UK-FSA-AA-51-2024-update-8,product-category,herbs and spices,"soups, broths, sauces and condiments",herbs and spices,návrh,text: „spice products that contain mustard“ → koreniny
+UK-FSA-AA-51-2024-update-8,product,spices,mustard,spices,návrh,text: „spice products that contain mustard“; trieda z train
+UK-FSA-PRIN-40-2024,product,beef products,corned beef,beef products,návrh,corned beef nie je v train; beef products áno
+UK-FSA-AA-15-2024,hazard-category,allergens,fraud,allergens,návrh,"menovaný alergén → allergens (pravidlo o nedeklarovanom alergéne; train: not emphasised 11× allergens, not in English 4:2 pre allergens)"
+UK-FSA-AA-15-2024,hazard,milk and products thereof,insufficient labelling/documentation,milk and products thereof,návrh,prvý menovaný alergén
+UK-FSA-AA-51-2024-update-11,product-category,herbs and spices,"soups, broths, sauces and condiments",herbs and spices,návrh,text: „spice products that contain mustard“ → koreniny
+UK-FSA-AA-51-2024-update-11,product,spices,mustard,spices,návrh,text: „spice products that contain mustard“; trieda z train
+UK-FSA-AA-16-2024,product,appetizers,picnic platter,appetizers,návrh,picnic platter nie je v train; appetizers áno
+UK-FSA-AA-06-2025,product,crisps,potato chips,potato chips,návrh,crisps a potato chips sú to isté; častejšia trieda v train (24 vs 6)
+UK-FSA-PRIN-52-2024,product,cooked chicken skewer,chicken based products,cooked chicken skewer,návrh,kuracie špízy tsukune; konkrétnejšia trieda z train
+UK-FSA-PRIN-23-2024,hazard,other not classified hazards for foreign bodies,hard lumps,other not classified hazards for foreign bodies,návrh,hard lumps nie je v train; trieda z train sedí
+UK-FSA-PRIN-23-2024,product,breakfast cereals,chocolate flavoured cereals,chocolate flavoured cereals,návrh,Corn Flakes Chocolate Flavour; konkrétnejšia trieda z train
+UK-FSA-AA-30-2025,product-category,cereals and bakery products,confectionery,cereals and bakery products,návrh,kategória fruit pies v train
+UK-FSA-AA-30-2025,product,fruit pies,prebaked apple pies,fruit pies,návrh,"jablkový koláč; prebaked by bolo tvrdenie, ktoré text neuvádza"
+UK-FSA-AA-51-2024-update-4,product-category,herbs and spices,"soups, broths, sauces and condiments",herbs and spices,návrh,text: „spice products that contain mustard“ → koreniny
+UK-FSA-AA-51-2024-update-4,product,spices,mustard,spices,návrh,text: „spice products that contain mustard“; trieda z train
+UK-FSA-AA-20-2024,product,crisps,potato chips,potato chips,návrh,crisps a potato chips sú to isté; častejšia trieda v train (24 vs 6)
+UK-FSA-AA-04-2023,product,oats,porridge,oats,návrh,porridge nie je v train; ovsená kaša → oats
+UK-FSA-AA-46-2025,product,chicken preparations,chicken based products,chicken preparations,návrh,"marinované kuracie kúsky na stir fry; synonymické triedy, preparations sedí presnejšie"
+UK-FSA-AA-42-2024-update-4,product-category,,"soups, broths, sauces and condiments","soups, broths, sauces and condiments",návrh,kategória produktu mustard v train
+UK-FSA-AA-42-2024-update-4,product,,mustard,mustard,návrh,"titulok: products containing mustard powder; produkty sú rôzne, spoločný je horčičný prášok; trieda z train"
+UK-FSA-PRIN-24-2024,product,Precooked cooked pork meat products,thermal processed pork meat,thermal processed pork meat,návrh,synonymické triedy varenej bravčoviny; častejšia v train (43 vs 9)
+UK-FSA-AA-56-2024,product-category,prepared dishes and snacks,herbs and spices,prepared dishes and snacks,návrh,kategória ready to eat - cook meals v train
+UK-FSA-AA-56-2024,product,ready to eat - cook meals,curry,ready to eat - cook meals,návrh,Navratan Korma je hotové jedlo; curry má v train kategóriu herbs and spices (korenie)
+UK-FSA-PRIN-30-2023,product-category,prepared dishes and snacks,cereals and bakery products,cereals and bakery products,návrh,kategória pastry products v train
+UK-FSA-PRIN-30-2023,product,pastry,pastry products,pastry products,návrh,titulok: chilled pastry products; presná trieda z train
+UK-FSA-AA-42-2024-update-1,product-category,,"soups, broths, sauces and condiments","soups, broths, sauces and condiments",návrh,kategória produktu mustard v train
+UK-FSA-AA-42-2024-update-1,product,,mustard,mustard,návrh,"titulok: products containing mustard powder; produkty sú rôzne, spoločný je horčičný prášok; trieda z train"
+UK-FSA-AA-32-2023,product,cooking sauce,curry sauces,cooking sauce,návrh,titulok: Balti Cooking Sauce; trieda z train
+UK-FSA-AA-42-2023,product,crisps,potato chips,potato chips,návrh,crisps a potato chips sú to isté; častejšia trieda v train (24 vs 6)
+UK-FSA-AA-42-2024-update-9,product-category,,"soups, broths, sauces and condiments","soups, broths, sauces and condiments",návrh,kategória produktu mustard v train
+UK-FSA-AA-42-2024-update-9,product,,mustard,mustard,návrh,"titulok: products containing mustard powder; produkty sú rôzne, spoločný je horčičný prášok; trieda z train"
+UK-FSA-AA-03-2024,hazard-category,allergens,fraud,allergens,návrh,"menovaný alergén → allergens (pravidlo o nedeklarovanom alergéne; train: not emphasised 11× allergens, not in English 4:2 pre allergens)"
+UK-FSA-AA-03-2024,hazard,soybeans and products thereof,insufficient labelling/documentation,soybeans and products thereof,návrh,menovaný alergén sója
+UK-FSA-AA-38-2023,hazard-category,allergens,fraud,allergens,návrh,"menovaný alergén → allergens (pravidlo o nedeklarovanom alergéne; train: not emphasised 11× allergens, not in English 4:2 pre allergens)"
+UK-FSA-AA-38-2023,product-category,"meat, egg and dairy products",non-alcoholic beverages,"meat, egg and dairy products",návrh,kategória flavoured milk v train
+UK-FSA-AA-38-2023,hazard,milk and products thereof,insufficient labelling/documentation,milk and products thereof,návrh,menovaný alergén mlieko
+UK-FSA-AA-38-2023,product,flavoured milk,chocolate drinks,flavoured milk,návrh,Chocomel je ochutené (čokoládové) mlieko
+UK-FSA-PRIN-29-2025-update-3,product,food supplement,dietary supplement,dietary supplement,návrh,synonymické triedy; častejšia v train (23 vs 17)
+UK-FSA-AA-20-2023,hazard,eggs and products thereof,milk and products thereof,eggs and products thereof,návrh,"titulok: egg and milk, prvý menovaný alergén"
+UK-FSA-AA-20-2023,product,onion rings,onion ring,onion ring,návrh,"nová trieda (nie je v train), podľa pravidiel jednotné číslo"
+UK-FSA-PRIN-28-2023,product,croissants,pastry products,croissants,návrh,pain au chocolat je croissantové pečivo; konkrétnejšia trieda z train
+UK-FSA-PRIN-19-2024,product-category,prepared dishes and snacks,cereals and bakery products,prepared dishes and snacks,návrh,kategória frozen dumplings with pork v train
+UK-FSA-PRIN-19-2024,product,frozen dumplings with pork,dumplings,frozen dumplings with pork,návrh,mrazené bravčové gyoza; presná trieda z train
+UK-FSA-AA-52-2023,product-category,confectionery,cereals and bakery products,confectionery,návrh,kategória caramel bites v train
+UK-FSA-AA-52-2023,product,caramel bites,cakes,caramel bites,návrh,titulok: Caramel Crispy Bites; presná trieda z train
+UK-FSA-PRIN-31-2023,product,lasagne,various prepared dishes,lasagne,návrh,prvý produkt v texte; titulok neuvádza konkrétny
+UK-FSA-AA-51-2024-update-2,product-category,herbs and spices,"soups, broths, sauces and condiments",herbs and spices,návrh,text: „spice products that contain mustard“ → koreniny
+UK-FSA-AA-51-2024-update-2,product,spices,mustard,spices,návrh,text: „spice products that contain mustard“; trieda z train
+CA-73782,hazard,other not classified,choking hazard,other not classified,návrh,choking hazard nie je v train; trieda z train
+CA-81320,product,mixed nuts,mix of nuts,mixed nuts,návrh,"titulok: Raw Mix Nuts; obe triedy v train po 1, mixed nuts bližšie"
+CA-78100,product,prepared dishes,handvo,prepared dishes,návrh,handvo nie je v train (slaný koláč); prepared dishes áno
+CA-75540,product,fresh mushrooms,golden enoki mushrooms,fresh mushrooms,návrh,"nie je uvedené, že ide o golden enoki; trieda z train"
+CA-75690,product,mayonnaise,aioli,mayonnaise,návrh,aioli nie je v train; majonézová omáčka
+CA-78105,product,basil,herbs,herbs,návrh,titulok: Dion brand Herbs; trieda z train
+CA-73470,product-category,other food product / mixed,prepared dishes and snacks,prepared dishes and snacks,návrh,rastlinný rezeň je hotový výrobok; other food product / mixed je zvyšková kategória
+CA-73831,product,structured/textured fish meat products or fish paste,ready-to-eat seafood sticks,ready-to-eat seafood sticks,návrh,imitácia kraba (surimi tyčinky)
+CA-75691,product,barley,pot barley,barley,návrh,nová trieda; všeobecnejší názov bez spôsobu spracovania
+CA-76890,hazard,other not classified,choking hazard,other not classified,návrh,choking hazard nie je v train; trieda z train
+CA-78400,product,jerky products,Dried pork meat,jerky products,návrh,bravčové jerky; trieda z train
+CA-76634,product,frozen hash browns,frozen potatoes,frozen hash browns,návrh,prvý produkt v zozname je Hashbrown; trieda z train
+CA-75062,product-category,fruits and vegetables,ices and desserts,fruits and vegetables,návrh,kategória soy products v train
+CA-75062,product,soy products,soya product,soy products,návrh,Soya Chaap je sójový výrobok; trieda z train (2)
+CA-75838,product-category,prepared dishes and snacks,"meat, egg and dairy products",prepared dishes and snacks,návrh,kategória ready to eat - cook meals v train
+CA-75838,product,ready to eat - cook meals,meatball,ready to eat - cook meals,návrh,WeCook hotové jedlo (guľky v omáčke); meatball nie je v train
+CA-73617,product,pizza,pizza roll,pizza,návrh,pizza roll nie je v train
+CA-76873,product-category,ices and desserts,prepared dishes and snacks,ices and desserts,návrh,kategória desserts v train
+CA-76873,product,desserts,pastry tartlets,desserts,návrh,prvý produkt v titulku je Lemon Delight (dezert)
+CA-77192,product,instant noodles,noodles,instant noodles,návrh,Cup Noodle sú instantné rezance; konkrétnejšia trieda z train
+CA-75558,hazard,foreign bodies,paint fragment,foreign bodies,návrh,paint fragment nie je v train; trieda z train
+CA-75336,product,pepperoni,smoked sausage,pepperoni,návrh,titulok: Pepperoni Smoked Sausage Sticks; konkrétnejšia trieda
+CA-81444,product,fresh dough,cookies,cookies,návrh,train: správy o cookie dough majú produkt cookies (9×)
+CA-77072,product-category,"cocoa and cocoa preparations, coffee and tea","nuts, nut products and seeds","cocoa and cocoa preparations, coffee and tea",návrh,kategória filled chocolate v train
+CA-77072,product,filled chocolate,almond products,filled chocolate,návrh,Almond Butter Cup je čokoládový košíček plnený mandľovým maslom
+CA-75627,hazard,chemical compound (high content),high content of caffeine,chemical compound (high content),návrh,high content of caffeine nie je v train; trieda z train
+CA-76758,product-category,ices and desserts,cereals and bakery products,ices and desserts,návrh,kategória desserts v train
+CA-76758,product,desserts,knafeh,desserts,návrh,knafeh nie je v train; je to dezert
+CA-72680,product,cheddar cheese,cheese - made from raw milk,cheddar cheese,návrh,"titulok: raw milk cheddar cheese; trieda z train, častejšia (11 vs 1)"
+CA-74913,product-category,ices and desserts,"meat, egg and dairy products",ices and desserts,návrh,kategória desserts v train
+CA-74913,product,desserts,yoghurt,desserts,návrh,prvý produkt v titulku: Chia Tropical Fruit Parfait
+CA-74380,product,chicken preparations,meatball,chicken preparations,návrh,meatball nie je v train; kuracie guľky → chicken preparations
+CA-77992,product,fish products,Fishes not identified,fish products,návrh,vyprážané rybie mäso je spracovaný rybí výrobok
+CA-78027,product-category,cereals and bakery products,"nuts, nut products and seeds",cereals and bakery products,návrh,kategória pastry products v train
+CA-78027,product,pastry products,pistachio nuts,pastry products,návrh,prvý produkt je Assbeh with Pistachio (pečivo)
+CA-76868,product-category,"nuts, nut products and seeds",fruits and vegetables,"nuts, nut products and seeds",návrh,kategória tahini v train
+CA-76868,product,tahini,tahini (sesame paste),tahini,návrh,presná a častejšia trieda v train (22 vs 4)
+CA-75532,product,rolls,bread,rolls,návrh,titulok: Philippine Bread Rolls; konkrétnejšia trieda
+CA-77450,product,kale,frozen vegetables,kale,návrh,prvý produkt Boerenkool = kel
+CA-74560,hazard-category,packaging defect,chemical,chemical,návrh,kategória heavy metals v train
+CA-74560,hazard,bulging packaging,heavy metals,heavy metals,návrh,"dôvod je zvýšený cín, vyduté plechovky sú prejav (pravidlo: hodnotí sa dôvod, nie prejav)"
+CA-74560,product,apricots,canned apricot,apricots,návrh,canned apricot nie je v train; apricots áno
+US-quaker-recalls-granola-bars-and-granola-cereals-due-possible,product,cereal bars,granola,cereal bars,návrh,prvý produkt v titulku: Granola Bars
+US-agriculture-department-warns-consumers-discard-hilltop-meado,product,raw milk cheese,cheese - made from raw milk,cheese - made from raw milk,návrh,"synonymické triedy (po 1 v train), zvolená tá, ktorá popisuje syr z nepasterizovaného mlieka"
+US-wawona-frozen-foods-voluntarily-recalls-organic-daybreak-ble,hazard,enteroviruses,virus,enteroviruses,návrh,train: hepatitída A je vždy enteroviruses (9×)
+US-wawona-frozen-foods-voluntarily-recalls-organic-daybreak-ble,product,fruit mix,frozen berries mix,fruit mix,návrh,DayBreak Blend je ovocná zmes (nie len bobule)
+US-regional-recall-clio-snacks-voluntarily-recalls-strawberry-g,product-category,cereals and bakery products,"meat, egg and dairy products",cereals and bakery products,návrh,kategória bars v train
+US-regional-recall-clio-snacks-voluntarily-recalls-strawberry-g,product,bars,yoghurt,bars,návrh,Granola & Greek Yogurt Parfait Bars sú tyčinky
+US-rudolph-foods-issues-allergy-alert-undeclared-wheat-rudolphs,product,onion rings,snacks (various),snacks (various),návrh,"„Onion Flavored Rings“ je snack, nie obaľovaná cibuľa; trieda z train"
+US-karma-spices-and-trading-company-llc-issues-allergy-alert-un,product-category,"nuts, nut products and seeds",prepared dishes and snacks,"nuts, nut products and seeds",návrh,pukané semená lekna (makhana) sú semená
+US-nestle-usa-announces-voluntary-recall-limited-quantity-nestl,product,fresh dough,cookies,cookies,návrh,train: správy o cookie dough majú produkt cookies (9×)
+US-penzeys-spices-issues-allergy-alert-undeclared-sesame-seeds-,product,seasoning,spice mix,seasoning,návrh,Cheese Sprinkle je posýpka/korenie; častejšia trieda v train
+US-raw-seafoods-inc-issues-allergy-alert-undeclared-sesame-and-,hazard,sesame seeds and products thereof,milk and products thereof,sesame seeds and products thereof,návrh,"titulok: sesame and milk, prvý menovaný alergén"
+US-ghga-llc-issues-allergy-alert-undeclared-sesame-turkey-and-h,product,turkey sandwich,sandwiches,turkey sandwich,návrh,konkrétnejšia trieda z train
+US-sprouts-farmers-market-has-voluntarily-recalled-select-lots-,product,ready to eat - cook meals,taco kit,ready to eat - cook meals,návrh,taco kit nie je v train; najbližšia trieda z train
+US-wismettac-asian-foods-issues-allergy-alert-undeclared-sesame,product,seaweed preparations,algae,seaweed preparations,návrh,"ochutené morské riasy sú výrobok z rias, nie surové riasy"
+US-stater-bros-markets-recalls-chicken-street-taco-kit-because-,product,ready to eat - cook meals,taco kit,ready to eat - cook meals,návrh,taco kit nie je v train; najbližšia trieda z train
+US-niitakaya-usa-inc-issues-allergy-alert-undeclared-allergen-f,product-category,herbs and spices,"soups, broths, sauces and condiments",herbs and spices,návrh,kategória garlic pickle v train
+US-niitakaya-usa-inc-issues-allergy-alert-undeclared-allergen-f,product,garlic pickle,garlic paste,garlic pickle,návrh,garlic paste nie je v train; nakladaný cesnak s bonitom
+US-jfe-franchising-inc-recalls-limited-number-cucumber-products,product,fresh cut vegetables,salads,fresh cut vegetables,návrh,"titulok: Cucumber Products; neisté, skontroluj zoznam produktov v texte"
+US-enoki-king-mushroom-farm-recalls-enoki-because-possible-heal,product,fresh mushrooms,golden enoki mushrooms,fresh mushrooms,návrh,"nie je uvedené, že ide o golden enoki; trieda z train"
+US-urgent-food-recall-full-circle-market-coconutmilk-chocolate-,product,ice cream,ices and desserts,ice cream,návrh,"nemliečny mrazený dezert; ice cream je zaužívaná trieda v train (185), ices and desserts ako produkt len 2×"
+US-dakota-toms-sandwiches-recalls-pepperjack-cheeseburger-bacon,product,cheese burgers,sandwiches,cheese burgers,návrh,prvý produkt Pepperjack Cheeseburger; konkrétnejšia trieda
+US-grace-imports-llc-issues-allergy-alert-undeclared-wheat-kara,product,snack mix,snacks (various),snack mix,návrh,"Kara Boondh, Kerala Mixture sú snackové zmesi"
+US-african-food-wheels-inc-recalls-oven-dried-fish-scomberomoru,product,mackerel,Fishes not identified,mackerel,návrh,Scomberomorus cavalla je makrela kráľovská
+US-one-frozen-llc-voluntarily-recalls-good-gathertm-southwest-s,product-category,fruits and vegetables,prepared dishes and snacks,fruits and vegetables,návrh,kategória frozen vegetables mix v train
+US-one-frozen-llc-voluntarily-recalls-good-gathertm-southwest-s,product,frozen vegetables mix,burrito (ready to eat),frozen vegetables mix,návrh,"Burrito Bowl Blend je mrazená zeleninová zmes, nie burrito"
+US-gold-star-distribution-inc-issues-recall-certain-fda-regulat,product-category,,,VYRADIŤ,návrh,obe anotátorky: produkt sa nedá určiť (celý sklad vrátane liekov a kozmetiky); návrh vyradiť správu z E5
+US-gold-star-distribution-inc-issues-recall-certain-fda-regulat,product,,,VYRADIŤ,návrh,pozri product-category
+US-middlefield-original-cheese-co-op-recalls-organic-gouda-colo,product,gouda cheese,cheese,gouda cheese,návrh,prvý produkt v titulku: Organic Gouda
+US-new-york-wholesale-group-recalls-zaarah-herbals-shatavari-po,product-category,"dietetic foods, food supplements, fortified foods",herbs and spices,"dietetic foods, food supplements, fortified foods",návrh,kategória dietary supplement v train
+US-new-york-wholesale-group-recalls-zaarah-herbals-shatavari-po,product,dietary supplement,herbs,dietary supplement,návrh,shatavari prášok je bylinný doplnok stravy
+US-wismettac-asian-foods-issues-allergy-alert-undeclared-milk-c,product-category,prepared dishes and snacks,cereals and bakery products,prepared dishes and snacks,návrh,kategória snacks (various) v train
+US-wismettac-asian-foods-issues-allergy-alert-undeclared-milk-c,product,snacks (various),corn,snacks (various),návrh,"Corn Puff Snack je snack, nie kukurica"
+US-albertsons-companies-voluntarily-recalls-three-store-made-de,product,prepared salads,ready to eat - cook meals,prepared salads,návrh,"deli položky s uhorkou; neisté, skontroluj produkty v texte"
+US-demers-food-group-voluntarily-recalls-select-scott-jons-shri,product,ready to eat - cook meals,scampi linguine,ready to eat - cook meals,návrh,scampi linguine nie je v train; hotové jedlo
+US-zingermans-candy-manufactory-issues-allergy-alert-undeclared,product-category,"cocoa and cocoa preparations, coffee and tea",confectionery,confectionery,návrh,kategória candies v train
+US-zingermans-candy-manufactory-issues-allergy-alert-undeclared,product,chocolate bars,candies,candies,návrh,"titulok: Candy Bars; neisté, alternatíva chocolate bars"
+US-so-delicious-dairy-freer-salted-caramel-cluster-frozen-desse,product,ice cream,ices and desserts,ice cream,návrh,"nemliečny mrazený dezert; ice cream je zaužívaná trieda v train (185), ices and desserts ako produkt len 2×"

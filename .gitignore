@@ -3,3 +3,22 @@ venv/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# 2. etapa: medzikroky a ablácie, ktoré vytvorí src/zostav_systemy.py
+results/etapa2/*/E0_svmtit_*
+results/etapa2/*/E2ens_*
+results/etapa2/*/E1ens_*
+results/etapa2/*/E1bens_*
+results/etapa2/*/E2k_s*
+results/etapa2/*/E3_*
+
+# 2. etapa, E4: zip s výsledkami z datalabu (obsah je rozbalený v results/etapa2/)
+/vysledky_e4*.zip
+/vysledky_e5.zip
+
+# 2. etapa: pracovný zoznam nezhôd zo src/zhoda.py (rozhodnutia sú v rozhodnute.csv)
+results/etapa2/chyby/nezhody.csv
+data/nove/nezhody.csv
+
+# 2. etapa, E4: logy z opakovaného behu len z cache (pôvodné logy z GPU sú bez prípony)
+results/etapa2/logy/*_cache.json
